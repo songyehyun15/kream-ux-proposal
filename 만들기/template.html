@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <style id="startup">
-/* 전체 장면의 높이를 계산하기 전에도 오프닝은 제 위치에서 재생한다. */
-html.starting,html.starting body{background:#0b0b0b}
-.starting #coldF{background:#0b0b0b!important}
-.starting #world > .sec:not(#cold),.starting #hud,html.starting body #help{opacity:0}
-.starting #cold .pin-in{transform:none}
-.starting #cold .pin-in::before,.starting #cold .pin-in::after{content:none}
+/* 본문과 3D 프레임이 로드되는 동안에도 표지 한 장의 높이를 확보한다. */
+html.starting,html.starting body{background:#080909}
+.starting #world > .sec:not(#title),.starting #hud,html.starting body #help{opacity:0}
+.starting #title{height:1080px}
+.starting #title .pin-in{transform:none}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KREAM 최종 발표</title>

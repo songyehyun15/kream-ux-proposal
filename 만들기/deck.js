@@ -45,6 +45,9 @@ function applyStep(sec,el,k,p){
   for(var i=1;i<=12;i++) el.classList.toggle("st"+i,k>=i);
   if(hooks[sec.id]) hooks[sec.id](k,p===undefined?-1:p);
 }
+// 표지가 한 장으로 줄어도 팀에서 공유하는 본문 쪽 번호와 #링크는 9쪽부터 그대로 둔다.
+// 이전 8쪽 주소는 본문 첫 장에 연결하며, 발표 중에는 별도 정지점이 없다.
+function pageNumber(index){ return index<7 ? index+1 : index+2; }
 function render(){
   world.style.transform="translate("+ox+"px,"+(oy-v*S)+"px) scale("+S+")";
   var mid=v+540, cur=null;
@@ -61,12 +64,15 @@ function render(){
     if(sec._jl) sec.style.setProperty("--jp", clamp((mid-sec._jl[0])/sec._jl[1],0,1));
     if(sec._cards.length) splitUpd(sec,local);
   });
+  // 표지에서 출발할 때 오프닝의 첫 카메라 이동을 시작한다.
+  var pastCover=v>0;
+  if(coldOn!==pastCover){ coldOn=pastCover; sendCold(); }
   var c=cur?CH[cur.id]||0:0;
   chap.classList.toggle("off",!c);
   chap.querySelectorAll("li").forEach(function(li,k){ li.classList.toggle("cur",k+1===c); li.classList.toggle("past",k+1<c); });
   spineI.style.height=(maxV? v/maxV*100:0)+"%";
   var si=0; for(var i=0;i<stops.length;i++) if(stops[i]<=v+3) si=i;
-  num.textContent=(si+1)+" / "+stops.length;
+  num.textContent=pageNumber(si)+" / "+pageNumber(stops.length-1);
 }
 function splitUpd(sec,local){
   var c=local+540, best=sec._cards[0], bd=1e9;
@@ -80,8 +86,12 @@ function splitUpd(sec,local){
 }
 
 /* ── 장면 훅 ── */
-var coldK=0;hooks.cold=function(s){ var f=document.getElementById("coldF"); if(f){ coldK=s; if(f.contentWindow) f.contentWindow.postMessage({cold:s},"*"); return; } var el=document.getElementById("coldN"); if(!el) return; var want=s>=1?400000:580000; var have=+el.textContent.replace(/,/g,""); if(have!==want) animNum(el,have,want,s>=1?1100:300); };
-(function(){ var f=document.getElementById("coldF"); if(f) f.addEventListener("load",function(){ f.contentWindow.postMessage({cold:coldK},"*"); }); })();
+var coldK=0,coldOn=false,coldFrame=document.getElementById("coldF");
+function sendCold(){
+  if(coldFrame.contentWindow) coldFrame.contentWindow.postMessage({cold:coldK,active:coldOn},"*");
+}
+hooks.cold=function(s){ coldK=s; sendCold(); };
+coldFrame.addEventListener("load",sendCold);
 hooks.result=function(s){ var el=document.getElementById("bigN"); var want=s>=1?37:13; var have=+el.textContent.replace(/,/g,""); if(have!==want) animNum(el,have,want,s>=1?1200:400); };
 var pfSec=document.getElementById("pf");
 var sellK=0;hooks.seller=function(k){ sellK=k; var f=document.getElementById("sellerF"); if(f&&f.contentWindow) f.contentWindow.postMessage({seller:k},"*"); };
@@ -107,7 +117,7 @@ function go(t,instant){
 function base(){ return tgt!==null? tgt : v; }
 function next(){ var b=base(); for(var i=0;i<stops.length;i++) if(stops[i]>b+3) return go(stops[i]); }
 function prev(){ var b=base(); for(var i=stops.length-1;i>=0;i--) if(stops[i]<b-3) return go(stops[i]); }
-function save(){ var si=0; for(var i=0;i<stops.length;i++) if(stops[i]<=v+3) si=i; try{ history.replaceState(null,"","#"+(si+1)); }catch(e){} }
+function save(){ var si=0; for(var i=0;i<stops.length;i++) if(stops[i]<=v+3) si=i; try{ history.replaceState(null,"","#"+pageNumber(si)); }catch(e){} }
 window.deck={next:next,prev:prev,go:go,stops:function(){return stops},v:function(){return v}};
 
 /* 휠: 한 번 굴리면 한 단계만 — 관성 스크롤이 멈출 때까지 잠금 */
@@ -133,7 +143,8 @@ function toggleOv(o){ var open=o===undefined?!ov.classList.contains("open"):o; o
 
 addEventListener("resize",fit);
 fit();
-var h=parseInt(location.hash.slice(1),10); if(!isNaN(h)&&stops[h-1]!==undefined) go(stops[h-1],true);
+var h=parseInt(location.hash.slice(1),10); if(h>=9) h--;
+if(!isNaN(h)&&stops[h-1]!==undefined) go(stops[h-1],true);
 document.documentElement.classList.remove("starting");
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ var si=0; for(var i=0;i<stops.length;i++) if(stops[i]<=v+3) si=i; layout(); v=stops[si]||0; render(); });
 })();

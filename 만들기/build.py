@@ -35,7 +35,22 @@ def ptfont(n):
     b = base64.b64encode(open(os.path.join(HERE, "font", n + ".woff2"), "rb").read()).decode()
     return f'<style>@font-face{{font-family:"Pretendard Variable";font-weight:45 930;font-style:normal;font-display:block;src:url(data:font/woff2;base64,{b}) format("woff2")}}</style>'
 # 팀원이 만든 인트로 · 아웃트로: 원본 파일은 그대로 두고, 덱이 보내는 단계 신호를 받는 줄만 빌드할 때 붙인다
-BRIDGE = {"intro_team.html": "addEventListener('message',e=>{const d=e.data;if(!d||typeof d.cold!=='number')return;const n=clamp(d.cold|0,0,5);if(n>0)unlock();if(!ready){pendingK=n;return}if(n!==k)setK(n,true)})",
+BRIDGE = {"intro_team.html": """
+let coldActive=false;
+addEventListener('message',e=>{
+  const d=e.data;
+  if(e.source!==parent||!d||typeof d.cold!=='number')return;
+  const n=clamp(d.cold|0,0,5),changed=coldActive!==d.active;
+  coldActive=d.active;
+  if(n>0)unlock();
+  if(!ready){pendingK=n;return}
+  if(coldActive)startLoop();
+  if(n!==k)setK(n,true);
+  if(changed&&n===0){
+    tw.cam.snap(INTRO.slice());
+    if(coldActive)tw.cam.to(KEYS[0].slice(),4.2,0,eio,NOW());
+  }
+})""",
           "outro_team.html": "addEventListener('message',e=>{const d=e.data;if(!d||typeof d.outro!=='number')return;const on=d.outro>0;if(on!==started)move(on?1:-1)})"}
 def iframe(sid, fid, title, path, steps):
     doc = open(os.path.join(HERE, path), encoding="utf-8").read()
@@ -48,6 +63,17 @@ def iframe(sid, fid, title, path, steps):
         doc = doc.replace("</style>\n</head>", "</style></head>") if "</style>\n</head>" in doc else doc
         assert doc.count("</head>") == 1
         doc = doc.replace("</head>", '<style>.mono,.mrow>p,.mk{font-family:var(--f)!important;letter-spacing:.01em!important}header b,#ask,.chipz,.chipz *{font-family:var(--f)!important}.pricez,.pz,.tz{font-family:-apple-system,"Apple SD Gothic Neo",var(--f)!important}</style></head>')
+    if path == "intro_team.html":
+        # 숨은 상태에서도 미리 렌더하되 시간은 표지를 넘길 때부터 흐르게 한다.
+        start = "tw.cam.snap(INTRO.slice());tw.cam.to(KEYS[0].slice(),4.2,0,eio,t0)"
+        assert doc.count(start) == 1
+        doc = doc.replace(start, start.replace(";tw.cam.to", ";if(coldActive)tw.cam.to"))
+        # 화면 경계에서 IntersectionObserver가 초기화 중에 켜져도
+        # buildHand가 화면 재질을 만든 뒤에만 첫 프레임을 요청한다.
+        loop = "function startLoop(){if(!running){running=true;requestAnimationFrame(loop)}}"
+        assert doc.count(loop) == 1
+        doc = doc.replace(loop, "function startLoop(){if(!running){running=true;if(ready)requestAnimationFrame(loop)}}")
+        doc = doc.replace("function loop(ms){if(!running){", "function loop(ms){if(!coldActive||!running){running=false;")
     if path in BRIDGE:
         _k = "addEventListener('keydown',handleInput)\n"
         assert doc.count(_k) == 1, path
@@ -77,27 +103,34 @@ def jphone(name):
             f'<div class="jsc" style="left:{Lf:.1f}px;top:{Tf:.1f}px;width:{SW*s:.1f}px"><img src="{img(name)}" alt="">'
             f'<i class="hl" style="left:{x0/IW*100:.2f}%;top:{y0/IH*100:.2f}%;width:{(x1-x0)/IW*100:.2f}%;height:{(y1-y0)/IH*100:.2f}%"></i></div></div>')
 
+def webp(n):
+    return "data:image/webp;base64," + base64.b64encode(open(os.path.join(HERE, "img", n + ".webp"), "rb").read()).decode()
+# 표지 — 오프닝 모델의 화면을 비워 렌더한 두 프레임과 기존 앱 캡처를 포갠다.
+def cover_image(name):
+    with open(os.path.join(HERE, "img", "cover_" + name + ".png"), "rb") as f:
+        return "data:image/png;base64," + base64.b64encode(f.read()).decode()
+
+pin("title", "표지", f"""
+<div class="heroArt">
+ <svg class="monogram" viewBox="0 0 1200 254" aria-hidden="true"><defs><linearGradient id="ink" x1="0" y1="0" x2="0.1" y2="1"><stop stop-color="#58fba4"/><stop offset="1" stop-color="#19ce77"/></linearGradient></defs><text x="65" y="224" textLength="1092" lengthAdjust="spacingAndGlyphs" transform="translate(-9) skewX(-13)" fill="url(#ink)">KREAM</text></svg>
+ <div class="rise rear">
+   <div class="coverPhone"><div class="glass"><img src="{cover_image('sise')}" alt="사이즈별 최근 거래 내역"></div></div>
+   <img class="shell" src="{webp('opening_rear')}" alt="">
+ </div>
+ <div class="rise front">
+   <div class="coverPhone"><div class="glass"><img src="{cover_image('detail')}" alt="온 러닝 상품 상세와 사이즈별 가격"></div></div>
+   <img class="shell" src="{webp('opening_front')}" alt="">
+ </div>
+ <h1>KREAM<br>UX/UI 개선 보고서</h1>
+ <div class="credits">
+   <div><strong>매직미키마우스</strong><span>전영서 · 이시헌 · 이준석 · 송예현</span></div>
+   <div><span>Project Managing</span><span>이승아 교수님</span><span>2026. 12. 17</span></div>
+ </div>
+</div>""")
+
 # ═════════ 1. 오프닝 — 창고 (구매자 P02)
 iframe("cold", "coldF", "오프닝 창고보관", "intro_team.html", 5)
 
-# 표지
-pin("title", "표지", """
-<div class="ttl">
-  <p class="kicker g"><z-l>KREAM UX/UI 개선 제안서</z-l>Project Managing 최종 발표</p>
-  <h1>가격의 뜻을 알고<br>고르는 거래</h1>
-  <p class="ttl-sub2" data-s="1">거래가 낯선 사람이 <b>멈춘 자리</b>에서 시작했습니다.<br>구매자 네 곳, 판매자 한 곳.</p>
-  <div class="zrail">
-    <i class="zr-l b"></i><i class="zr-l s"></i>
-    <div class="zr-n" style="left:6%"><div class="zr-ps"><span class="zp b" style="--d:0">STOP 01<b>시세</b></span><span class="zp b" style="--d:1">STOP 02<b>95점</b></span></div><i></i><em>상품 상세</em></div>
-    <div class="zr-n" style="left:33%"><div class="zr-ps"><span class="zp b" style="--d:2">STOP 03<b>배송별 총액</b></span></div><i></i><em>구매하기</em></div>
-    <div class="zr-n" style="left:58%"><div class="zr-ps"><span class="zp b" style="--d:3">STOP 04<b>받는 곳과 취소</b></span></div><i></i><em>배송/결제</em></div>
-    <div class="zr-n" style="left:88%"><div class="zr-ps"><span class="zp s" style="--d:4">SELLER<b>받을 돈과 페널티</b></span></div><i></i><em>판매하기</em></div>
-  </div>
-  <div class="ttl-team"><span>매직미키마우스</span><span><z-n>이시헌</z-n>리서치</span><span><z-n>이준석</z-n>UX와 검증</span><span><z-n>전영서</z-n>일정과 자료</span><span><z-n>송예현</z-n>UI와 프로토타입</span></div>
-</div>""")
-
-def webp(n):
-    return "data:image/webp;base64," + base64.b64encode(open(os.path.join(HERE, "img", n + ".webp"), "rb").read()).decode()
 # ═════════ 2. 구매자 문제 4개 (Must 4)
 stops = [("가격을 본다", "REQ-22 시세", "“지금 사도 되는<br>가격인가?”", "시세에 다른 사이즈와 95점 거래가 섞여 있음", "a_detail",
           ["화면|사이즈가 섞여 <b>판매가 130,000원</b>이 <b>구매가 102,000원</b>보다 높게 보임", "리뷰|“최저가 하나만 앞에 달랑 … 결국 안 샀어용”"]),
@@ -790,6 +823,9 @@ def _neutral(m):
 _nt = lambda t: re.sub(r"#([0-9A-Fa-f]{6})\b", _neutral, t)
 css = _nt(css); _st = tpl.index("<style>", tpl.index("</style>") if tpl.index("<style>") < 400 and "font-face" in tpl[:600] else 0)
 tpl = tpl[:_st] + _nt(tpl[_st:tpl.rindex("</style>")]) + tpl[tpl.rindex("</style>"):]
+# 표지에만 원본 글자 굵기와 색을 적용한다.
+with open(os.path.join(HERE, "cover.css"), encoding="utf-8") as f:
+    css += "\n" + f.read()
 tpl = tpl.replace("</style>\n</head>", css + "\n</style>\n</head>", 1)
 assert "v19 새 흐름" in tpl
 tpl = re.sub(r"<ol><li>01 문제 발견</li>.*?</ol>", "<ol><li>01 문제</li><li>02 목표와 범위</li><li>03 설계</li><li>04 개선 화면</li><li>05 검증</li><li>06 반영과 다음</li><li>07 WBS와 회고</li></ol>", tpl, flags=re.S)
@@ -802,8 +838,8 @@ for _a, _b in [('<div id="num"></div>', '<button id="zup" title="맨 처음으�
                ("→ ↓ 다음 · ← ↑ 이전 · F 전체 화면 · G 전체 장면", "방향키로 이동, 숫자 1–7은 메뉴, F 전체 화면, G 전체 장면")]:
     assert tpl.count(_a) == 1, _a
     tpl = tpl.replace(_a, _b)
-# 화면에 보이는 글에는 가운데 점 · 화살표를 쓰지 않는다 (쉼표, 와/과, 라벨 간격으로 표현)
-_vis = re.sub(r"<(script|style)[^>]*>.*?</\1>|<[^>]+>", "\n", re.sub(r'srcdoc="[^"]*"|data-src="[^"]*"', "", "\n".join(W)), flags=re.S)
+# 표지의 팀원 이름 구분을 제외하고 본문에서 가운데 점과 화살표를 검사한다.
+_vis = re.sub(r"<(script|style)[^>]*>.*?</\1>|<[^>]+>", "\n", re.sub(r'srcdoc="[^"]*"|data-src="[^"]*"', "", "\n".join(W[1:])), flags=re.S)
 _bad = sorted({l.strip() for l in _vis.split("\n") if re.search(r"[·→←›‹⟶⟷↑↓]|&gt;|&lt;", l)})
 for l in _bad[:40]: TF.warn("가운데 점이나 화살표가 들어 있어요: " + l[:120])
 out = tpl.replace("<!--SECTIONS-->", "\n".join(W)).replace('<script src="deck6.js"></script>', "<script>\n" + js + "</script>")

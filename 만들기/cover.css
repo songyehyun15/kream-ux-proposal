@@ -1,0 +1,38 @@
+/* 표지 한 장만 1920 × 1080 무대 중앙에 배치한다. */
+#title .pin-in{
+  padding:0;overflow:hidden;background:#080909;color:#f9faf9;
+  display:grid;place-items:center;-webkit-font-smoothing:auto
+}
+#title .scene::before,#title .scene::after{content:none}
+#world:has(#title.zon) ~ :is(#hud,#help){visibility:hidden}
+#title .heroArt{
+  position:relative;container-type:inline-size;isolation:isolate;border-radius:42.24px;
+  background:radial-gradient(ellipse 38% 77% at 50% 51%,#1a2722aa,#11131100),linear-gradient(140deg,#171918 0,#101211 45%,#111412 85%,#191b19);
+  width:1804.8px;height:964.8px;overflow:hidden
+}
+#title .heroArt:after{position:absolute;content:"";inset:0;box-shadow:inset 0 0 0 1px #ffffff07;border-radius:inherit;pointer-events:none}
+#title .monogram{position:absolute;width:98%;top:46%;left:1%;transform:translateY(-50%);font-family:var(--f);font-size:289px;font-weight:900;letter-spacing:-.078em}
+#title h1{position:absolute;bottom:12%;left:5%;font-size:3.23cqw;line-height:1.16;font-weight:655;letter-spacing:-.05em;white-space:nowrap}
+#title .credits{
+  position:absolute;bottom:5%;left:5%;right:5%;display:flex;justify-content:space-between;
+  font:435 19px/1.55 var(--f);letter-spacing:-.675px;color:#939996
+}
+#title .credits>div{display:flex;align-items:center;gap:1em}
+#title .credits strong{color:#e6ebe8;font-weight:595}
+#title .credits span+span::before{content:"/";margin-right:1em}
+#title .rise{position:absolute;width:17.8%;aspect-ratio:1/2.108;left:33.2%;bottom:8%;filter:drop-shadow(0 2cqw 2cqw #0007)}
+#title .front{left:49.1%;bottom:auto;top:8%;filter:drop-shadow(-1cqw 1cqw 1.25cqw #0009)}
+/* 두 렌더의 카메라와 일치하도록 앱 화면만 원본 각도로 투영한다. */
+#title .coverPhone{position:absolute;inset:0}
+#title .rear .coverPhone{transform:perspective(1574.4px) rotateZ(-11deg) rotateY(27deg) rotateX(7deg)}
+#title .front .coverPhone{transform:perspective(1574.4px) rotateZ(11deg) rotateY(-24deg) rotateX(5deg)}
+#title .glass{position:absolute;inset:1.64% 3.45%;border-radius:12.63% / 5.92%;overflow:hidden}
+#title .glass img{width:100%;height:100%;object-fit:cover}
+#title .shell{position:absolute;width:500px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%)}
+@media(prefers-reduced-motion:no-preference){
+  #title .rise{animation:coverRise 1.25s cubic-bezier(.18,.75,.25,1) backwards}
+  #title .front{animation-delay:.14s}
+  #title .monogram{animation:coverPrint 1s cubic-bezier(.12,.65,.35,1) both}
+  @keyframes coverRise{from{opacity:0;translate:0 12%;rotate:-6deg}}
+  @keyframes coverPrint{from{opacity:.05;clip-path:inset(0 46%)}to{clip-path:inset(0)}}
+}
