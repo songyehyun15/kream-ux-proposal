@@ -561,6 +561,31 @@ pin("result", "목표 대비 결과표", f"""
   <div class="grid"><div class="ghd"><span></span><span>과업</span><span>AS-IS 다음 TO-BE, P01–P05</span><span>성공</span><span>판정</span></div>{grid}<div class="glg"><span><i class="pd ok">○</i>도움 없이 성공</span><span><i class="pd pt">△</i>부분 성공</span><span><i class="pd no">×</i>실패</span></div></div>
 </div>""", steps=2)
 
+# ═════════ 13-2. 처음 정한 목표 9개의 결과 (목표 문장은 착수보고서와 요구사항정의서 v4)
+# 목표 번호, 목표 문장, 결과 [(전, 후, 무엇)], 덧붙임, 사용자 검증, 설계서 기준, 판정 (a 달성, b 부분 달성, c 한계로 남김)   "|" 뒤는 작은 글
+GO = [("착수보고서", "핵심 과업 성공률 80% 이상", [("13번", "37번", "40번 중, 92.5%")], "", "5명 × 8과업|기존 화면과 같은 과업", "해당 없음", "a"),
+      ("REQ-04", "구매자가 95점의 의미를 알고 가격과 상태를 구분할 수 있어야 한다", [("0명", "5명", "95점 상태와 가격 구분")], "", "04번 과업", "4건 중 3건 통과|TC-08 해당 없음", "a"),
+      ("REQ-16", "판매자가 확정 전에 판매 가격과 페널티 조건을 이해할 수 있어야 한다", [("3명", "5명", "판매 방식별 받을 금액"), ("2명", "5명", "판매 페널티")], "", "07, 08번 과업", "6건 중 6건 통과", "a"),
+      ("REQ-19", "구매자가 옵션 선택 단계에서 기존 옵션 정보로 판단할 수 있어야 한다", [("3명", "5명", "근거로 내 사이즈 고르기")], "", "01번 과업", "2건 중 2건 통과", "a"),
+      ("REQ-22", "구매자가 즉시 구매가, 즉시 판매가, 최근 거래가의 차이를 알고 지금 가격이 적당한지 판단할 수 있어야 한다", [("1명", "4명", "시세와 가격의 뜻"), ("2명", "3명", "가격 역전 이유")], "", "02, 03번 과업|03번은 4명에 못 미침", "5건 중 4건 통과|TC-04 해당 없음", "b"),
+      ("REQ-08", "구매자가 일반, 해외배송의 최종 부담액을 한 기준으로 비교할 수 있어야 한다", [("2명", "5명", "배송별 총액 비교")], "접근경로 단축은 미측정", "05번 과업|전후 단계 수 기록 없음", "2건 중 1건 통과|TC-10 해당 없음", "b"),
+      ("REQ-12", "구매자가 확정 전에 배송 방법별 수령, 비용, 반품 조건을 확인할 수 있어야 한다", [("0명", "5명", "받는 곳과 취소 조건")], "반품 조건은 미확인", "06번 과업|반품은 묻지 않음", "2건 중 2건 통과", "b"),
+      ("착수보고서", "비교 과업 시간 기존보다 20% 단축", [], "단축률을 내지 않음", "두 화면 모두 성공한 사람이<br>과업마다 많아야 1명", "해당 없음", "c"),
+      ("REQ-01, 03", "구매자와 판매자가 구성품 포함 여부를 거래 전에 주고받을 수 있어야 한다", [], "이번 범위에서 제외|설문 34.8%뿐, 인터뷰와 리뷰 0건", "테스트하지 않음", "설계하지 않음|검수 절차를 바꿔야 함", "c")]
+GV = {"a": "달성", "b": "부분 달성", "c": "한계로 남김"}
+def _sm(t): a, _, b = t.partition("|"); return a + (f"<small>{b}</small>" if b else "")
+gor = ""
+for i, (no, g, res, add, ut, tc, v) in enumerate(GO):
+    r = "".join(f'<span><i><b>{a}</b><small>에서</small><b class="{"x" if b == "3명" else "t"}">{b}</b></i><em>{w}</em></span>' for a, b, w in res)
+    r += (f'<em class="gvx">{add}</em>' if res else f'<p>{_sm(add)}</p>') if add else ""
+    gor += f'<div class="gvr {v}" style="--d:{i}"><p class="gvi">{no}</p><p class="gvg">{g}</p><div class="gvo">{r}</div><p class="gve">{_sm(ut)}</p><p class="gve">{_sm(tc)}</p><p class="gvv"><span>{GV[v]}</span></p></div>'
+pin("goalres", "처음 정한 목표 9개의 결과", f"""
+<div class="zth"><div><p class="kicker"><z-l>05 검증</z-l>목표 대비 결과, 처음 정한 목표 9개</p>
+<h2 class="h2">처음 정한 목표 9개 중 <span class="g">4개를 달성</span>했습니다</h2>
+<p class="gvn">목표는 착수보고서와 요구사항정의서 v4의 문장을 옮겼고, 과업별 통과 기준은 5명 중 4명 이상입니다</p></div>
+<div class="zsum"><span class="ok"><b>4</b>달성</span><span class="live"><b>3</b>부분 달성</span><span class="out"><b>2</b>한계로 남김</span></div></div>
+<div class="gvt"><div class="gvr gvh"><p class="gv2">처음 정한 목표</p><p>결과, 개선 전과 후</p><p>사용자 검증</p><p>설계서 기준 TC</p><p>판정</p></div>{gor}</div>""")
+
 # ═════════ 14. 최종 반영 범위 (한계)
 # 추적판 — 항목마다 근거 → 바꾼 것 → 사용자 검증 → 설계서 → 결정 (최종 반영 범위 문서 기준)
 TR = [("01", "사이즈", "REQ-19", "리뷰|옵션 선택 어려움 5건", "KR과 EU 함께 표기, MY 사이즈, 리뷰 핏", (3, 5), "TC-02, 19, PF-01", "ok"),
@@ -644,7 +669,23 @@ pin("wbs", "WBS", f"""
 <div class="wbs zwb">{wr}</div>
 <div class="msr"><span><b>M1</b>10/1 문제와 범위 확정</span><span><b>M2</b>10/8 요구사항 확정</span><span><b>M3</b>10/29 중간보고</span><span><b>M4</b>11/17 User Test 완료</span><span><b>M5</b>12/17 완료보고</span></div>""")
 
-# ═════════ 17. 회고 + R&R
+# ═════════ 17. 회고, 다음에 할 행동
+_P = '<svg viewBox="0 0 24 32"><path d="M1 31c0-8 4.5-13 11-13s11 5 11 13z"/><circle cx="12" cy="7" r="6"/></svg>'
+RT = [("g", "계속할 것", "설명할 수 있어야<br>성공으로 센다", "<span><b>8곳</b>다시 고침</span><span><b>5명</b>다시 테스트</span>",
+       "11/17 본 테스트에서 숫자는 보여 줬지만 참가자가 뜻을 설명하지 못함. 성공 기준을 바꾸고 8곳을 고쳐 5명에게 다시 확인함",
+       "다음에도 테스트 계획서에 과업마다 ‘자기 말로 설명하면 성공’ 기준을 먼저 적음"),
+      ("r", "다르게 할 것", "숫자로 목표를 잡으면<br>기록할 칸부터 만든다", f"<i>{_P * 5}</i><span>두 화면 모두 성공<b>최대 1명</b></span>",
+       "접근경로 25% 단축을 기준으로 잡고 전후 단계 수를 세지 않음. 시간도 비교할 짝이 과업마다 많아야 1명이라 단축률을 내지 못함",
+       "기록표에 시작 화면, 끝 화면, 누른 횟수 칸을 두고, 5명 모두 두 화면을 진행함"),
+      ("n", "다음에 가져갈 것", "결제 직전 화면까지<br>직접 들어가 본다", "<span><b>55,900원</b>실제 결제 총액에 포함</span>",
+       "자주 묻는 질문을 보고 ‘예상 관부가세’로 적음. 12/7 실제 KREAM 결제 화면에는 ‘예상’ 없이 55,900원이 총액에 들어 있었음",
+       "비용과 정책 문구는 결제 직전 화면까지 들어가 캡처한 뒤 설계서에 적음")]
+pin("retro", "회고, 다음에 할 행동", """
+<div class="hdr"><p class="kicker g"><z-l>07 회고</z-l>다음에 할 행동</p><h2 class="h2">있었던 일을 <span class="g">다음 행동</span>으로 바꿨습니다</h2></div>
+<div class="rtc">""" + "".join(f'<div class="rt-{c}" style="--d:{i}"><p class="rtk">{k}</p><h3 class="rth">{h}</h3><div class="rtv">{v}</div><p class="rtl">있었던 일</p><p class="rtp">{w}</p><p class="rtl rtn">다음에 할 행동</p><p class="rta">{n}</p></div>'
+                               for i, (c, k, h, v, w, n) in enumerate(RT)) + "</div>")
+
+# ═════════ 17-2. 회고 + R&R
 _K = "#191613"
 # 맡은 일 스티커: 돋보기(리서치) · 체크리스트(검증) · 달력(일정) · 폰과 펜(UI)
 ITEM = {"siheon": f'<path d="M74 74 L106 106" stroke="{_K}" stroke-width="20" stroke-linecap="round"/><circle cx="50" cy="50" r="35" fill="#DDF1FF" stroke="{_K}" stroke-width="11"/><path d="M33 46a19 19 0 0 1 15-15" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>',
@@ -689,7 +730,7 @@ tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
 assert tpl.count(PT_LINK) == 1
 tpl = tpl.replace(PT_LINK, ptfont("pretendard_deck"))
 js = open(os.path.join(HERE, "deck.js"), encoding="utf-8").read()
-js = re.sub(r"var CH=\{[^}]*\};", "var CH={journey:1,seller:1,research:1,goal:2,scope:2,req:3,iafn:3,flow:3,split:4,tc:5,pf:5,result:5,honest:6,next:6,wbs:7,learn:7};", js)
+js = re.sub(r"var CH=\{[^}]*\};", "var CH={journey:1,seller:1,research:1,goal:2,scope:2,req:3,iafn:3,flow:3,split:4,tc:5,pf:5,result:5,goalres:5,honest:6,next:6,wbs:7,retro:7,learn:7};", js)
 assert "journey:1,seller:1" in js
 _sl = js.index('(function(){ var f=document.getElementById("sellerF");'); _sl = js.index("\n", _sl) + 1
 js = js[:_sl] + 'var outK=0,endOn=false;hooks.end=function(k){ outK=k; var f=document.getElementById("outroF"); if(f&&f.contentWindow) f.contentWindow.postMessage({outro:k},"*"); };\n(function(){ var f=document.getElementById("outroF"); if(f) f.addEventListener("load",function(){ f.contentWindow.postMessage({outro:outK},"*"); }); })();\n' + js[_sl:]
