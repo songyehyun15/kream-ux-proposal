@@ -630,41 +630,54 @@ z-k{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:0;color:#8F8C8
 #honest .ztr{grid-template-columns:230px 356px 1fr 180px 236px 128px;column-gap:36px}
 #honest .zt1{white-space:nowrap;letter-spacing:-.02em} .zdp p{text-wrap:balance;word-break:keep-all}
 
-/* ── 네모는 채우지 않고 테두리 선으로 ── 회색 선 = 일반 · 초록 선 = 해결 · 빨간 선 = 문제 (베이지 · 반투명 채움 · 번짐 없음) */
-:root{--warn:#C4C4C4;--warn-s:transparent;--buy-s:transparent;--sell-s:transparent;--ln:#3F3F3F;--lg:#2C9A66;--lr:#B9523F}
+/* ── 네모: 선과 같은 계열의 색을 안에 깔고 선은 연하게 ── 회색 = 일반, 초록 = 해결, 빨강 = 문제. 반투명 · 베이지 · 번짐 없음
+   여기 값만 바꾸면 전체 밝기가 바뀐다.  f = 안쪽 색, l = 선 / n 회색, g 초록, r 빨강 / 숫자 2 = 큰 네모 안의 작은 칸 */
+:root{--warn:#C4C4C4;--warn-s:transparent;--buy-s:transparent;--sell-s:transparent;
+ --fn:#1A1A1A;--ln:#2E2E2E; --fn2:#262626;--ln2:#3A3A3A;
+ --fg:#11241C;--lg:#26543F; --fg2:#1A3529;--lg2:#347055;
+ --fr:#241512;--lr:#63352A; --fr2:#351E18;--lr2:#8A4838}
 /* 카드 */
-.zev-c,.zk1,.zk2,.zl,.zdl,.zfc,.zqa>div,.ztg,.zsym span,.zdl4>div,.tcw>div,.zsum span,.zc,.zdp>div,.zop .opn,.zwb,.lr4>div,.zre{background:none!important;border:1.5px solid var(--ln)!important;box-shadow:none!important}
-.zre{border-color:#333!important;padding:8px 15px}
-#scope .zl1,.split .fo,.zsym .o,.zdl4>div:nth-child(3),#scope .one{border:1.5px solid var(--lg)!important;box-shadow:none!important;background:none!important}
-.zc.zc1{border-color:var(--lr)!important} .zc.zc2{border-color:#8A8A8A!important}
-#goal .zfa,#goal .zfb{background:#0D0D0D;border:1.5px solid var(--ln)} #goal .zfb{border-color:var(--lg)}
+.zev-c,.zk1,.zk2,.zl,.zdl,.zfc,.zqa>div,.ztg,.zsym span,.zdl4>div,.tcw>div,.zsum span,.zc,.zdp>div,.zop .opn,.zwb,.lr4>div,.zre{background:var(--fn)!important;border:1.5px solid var(--ln)!important;box-shadow:none!important}
+.zre{padding:8px 15px}
+#scope .zl1,.split .fo,.zsym .o,.zdl4>div:nth-child(3),#scope .one{background:var(--fg)!important;border:1.5px solid var(--lg)!important;box-shadow:none!important}
+.zc.zc1,.zsym .x{background:var(--fr)!important;border-color:var(--lr)!important}
+#goal .zfa,#goal .zfb{background:var(--fn);border:1.5px solid var(--ln)} #goal .zfb{background:var(--fg);border-color:var(--lg)}
 /* 안쪽 칸 · 칩 */
-.zl1 .zlc span,.zl2 .zlc span,.zl3 .zlc span,.zmeter p i,.fx4 span,.msr span,.zpipe span{background:none!important;border:1.5px solid var(--ln)}
-.zl1 .zlc span{border-color:#24573E} .zl1 .zlc span.zcm{border:1.5px dashed #8A8A8A} .zl3 .zlc span.zcw{border:1.5px dashed var(--lr)} .zmeter p i.ok{border-color:#C4C4C4;color:var(--ink)} .zpipe span:last-child{border-color:var(--lg)}
-.zbb p{background:none;border:1.5px solid var(--ln)} .zbb:nth-child(2) p{background:none;border-color:var(--lr)}
-.split .card .q.qa{background:none;border:1.5px solid var(--lr)} .split .card .q.qb{background:none;border:1.5px solid var(--lg)} .split .note .nt{background:none;border:1.5px solid #4A4A4A}
-.rq2,z-s,.zt1 z-s,.zav,.zlh em,.zqt span,.xtabs span,.ztm-c span,.zkp span,.zm1 span,.split .ev .evi>b{background:none!important;box-shadow:inset 0 0 0 1.5px var(--ln)} .zm1 span,.zm1 span.on{border:0} .zm1 span.on{box-shadow:inset 0 0 0 1.5px #C4C4C4;color:var(--ink)}
-.zl1 .zlh em{background:var(--mint)!important;box-shadow:none} .zkp span{box-shadow:inset 0 0 0 1.5px var(--lg)}
-.zp.b,.zcore .b,.z178 span{background:none!important;box-shadow:inset 0 0 0 1.5px var(--lr)} .zp.s,.zcore .s,.z178 span.s{background:none!important;box-shadow:inset 0 0 0 1.5px var(--lg)}
-.pri,.zdl>span,.zcm em,.wr .stt,.ztr .zt5 span,.gv{background:none!important;box-shadow:inset 0 0 0 1.5px #5A5A5A} .pri.m,.zcm em,.wr .stt:not(.dg),.ztr.ok .zt5 span,.gv,.zfh b,.tb .plab{background:none!important;box-shadow:inset 0 0 0 1.5px var(--lg)} .zcm em{box-shadow:inset 0 0 0 1.5px #5A5A5A} .pri.w,.zcw em,.ztr.out .zt5 span,.gr.f .gv,.zm4 i,.as .plab{background:none!important;box-shadow:inset 0 0 0 1.5px var(--lr)}
-/* 지금 켜진 탭 · 값만 초록으로 채움 */
+.zl1 .zlc span,.zl2 .zlc span,.zl3 .zlc span,.zmeter p i{background:var(--fn2)!important;border:1.5px solid var(--ln2)}
+.fx4 span,.msr span,.zpipe span{background:var(--fn)!important;border:1.5px solid var(--ln)}
+.zl1 .zlc span{background:var(--fg2)!important;border-color:var(--lg2)} .zl1 .zlc span.zcm{border:1.5px dashed #8A8A8A} .zl3 .zlc span.zcw{background:var(--fr2)!important;border:1.5px dashed var(--lr2)} .zmeter p i.ok{border-color:#7A7A7A;color:var(--ink)} .zpipe span:last-child{background:var(--fg)!important;border-color:var(--lg)}
+.zbb p{background:var(--fn2);border:1.5px solid var(--ln2)} .zbb:nth-child(2) p{background:var(--fr2);border-color:var(--lr2)}
+.split .card .q.qa{background:var(--fr);border:1.5px solid var(--lr)} .split .card .q.qb{background:var(--fg);border:1.5px solid var(--lg)} .split .note .nt{background:var(--fn2);border:1.5px solid var(--ln2)}
+.rq2,z-s,.zt1 z-s,.zav,.zlh em,.zqt span,.xtabs span,.ztm-c span,.zkp span,.zm1 span,.split .ev .evi>b{background:var(--fn2)!important;box-shadow:inset 0 0 0 1.5px var(--ln2)} .zm1 span,.zm1 span.on{border:0} .zm1 span.on{box-shadow:inset 0 0 0 1.5px #7A7A7A;color:var(--ink)}
+.zl1 .zlh em{background:var(--mint)!important;box-shadow:none} .zkp span{background:var(--fg2)!important;box-shadow:inset 0 0 0 1.5px var(--lg2)}
+.zp.b,.zcore .b,.z178 span{background:var(--fr2)!important;box-shadow:inset 0 0 0 1.5px var(--lr2)} .zp.s,.zcore .s,.z178 span.s{background:var(--fg2)!important;box-shadow:inset 0 0 0 1.5px var(--lg2)}
+.pri,.zdl>span,.zcm em,.wr .stt,.ztr .zt5 span,.gv{background:var(--fn2)!important;box-shadow:inset 0 0 0 1.5px #474747} .pri.m,.wr .stt:not(.dg),.ztr.ok .zt5 span,.gv,.zfh b,.tb .plab{background:var(--fg2)!important;box-shadow:inset 0 0 0 1.5px var(--lg2)} .pri.w,.zcw em,.ztr.out .zt5 span,.gr.f .gv,.zm4 i,.as .plab{background:var(--fr2)!important;box-shadow:inset 0 0 0 1.5px var(--lr2)}
+/* 지금 켜진 탭 · 값만 밝은 초록으로 채움 */
 .st1:not(.st2) .zqt .q1,.st2:not(.st3) .zqt .q2,.st3:not(.st4) .zqt .q3,.st4:not(.st5) .zqt .q4,.st5:not(.st6) .zqt .q5,.st6 .zqt .q6,#flow .pin-in:not(.st1) .xtabs .t0,#flow .st1:not(.st2) .xtabs .t1,#flow .st2 .xtabs .t2{background:var(--mint)!important;box-shadow:none}
 /* 표의 줄 */
-.zur.bad{background:none!important;border-bottom-color:transparent;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--lr)}
-.st2 .gr.f{background:none!important;box-shadow:inset 0 0 0 1.5px var(--lr)}
-#honest .ztr:not(.zhd){background:none!important;box-shadow:inset 0 -1px #262626;border-radius:0} #honest .ztb{gap:3px} #honest .st1:not(.st2) .ztr.out{border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--lr)} #honest .st2:not(.st3) .ztr.live{border-radius:12px;box-shadow:inset 0 0 0 1.5px #8A8A8A}
-.wr.wh{background:none!important} .zrp{background:none;border:1.5px dashed var(--lr)}
+.zur.bad{background:var(--fr)!important;border-bottom-color:transparent;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--lr)}
+.st2 .gr.f{background:var(--fr)!important;box-shadow:inset 0 0 0 1.5px var(--lr)}
+#honest .ztr:not(.zhd){background:none!important;box-shadow:inset 0 -1px #262626;border-radius:0} #honest .ztb{gap:3px} #honest .st1:not(.st2) .ztr.out{background:var(--fr)!important;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--lr)} #honest .st2:not(.st3) .ztr.live{background:var(--fn2)!important;border-radius:12px;box-shadow:inset 0 0 0 1.5px #5A5A5A}
+.wr.wh{background:none!important} .zrp{background:none;border:1.5px dashed var(--lr2)} .zrp span{background:var(--fr2);box-shadow:inset 0 0 0 1.5px var(--lr2)} .gt .wk{background:#262626}
 /* 판정 칸 ○ △ × */
-.cd .ok,.pd.ok{box-shadow:inset 0 0 0 1.5px var(--lg)} .cd .pt,.pd.pt{box-shadow:inset 0 0 0 1.5px #6A6A6A} .cd .no,.pd.no{box-shadow:inset 0 0 0 1.5px var(--lr)}
+.cd .ok,.pd.ok{background:var(--fg2);box-shadow:inset 0 0 0 1.5px var(--lg2)} .cd .pt,.pd.pt{background:var(--fn2);box-shadow:inset 0 0 0 1.5px #5A5A5A} .cd .no,.pd.no{background:var(--fr2);box-shadow:inset 0 0 0 1.5px var(--lr2)}
 /* 테스트 케이스 */
-.tc.ztc,.st1 .tc.ztc,.st1 .tc.ztc.zna,.st2 .tc.ztc.zna{background:none!important;box-shadow:inset 0 0 0 1.5px #333;transition:box-shadow .35s,opacity .4s;transition-delay:calc(.25s + var(--d)*.07s)} .st1 .tc.ztc:not(.zna){box-shadow:inset 0 0 0 1.5px #24573E} .st1 .tc.ztc.zna{box-shadow:none;outline-color:#8A8A8A} .st2 .tc.ztc.zna{outline-color:#C4C4C4}
+.tc.ztc,.st1 .tc.ztc,.st1 .tc.ztc.zna,.st2 .tc.ztc.zna{background:var(--fn2)!important;box-shadow:inset 0 0 0 1.5px var(--ln2);transition:background .35s,box-shadow .35s,opacity .4s;transition-delay:calc(.25s + var(--d)*.07s)} .st1 .tc.ztc:not(.zna){background:var(--fg2)!important;box-shadow:inset 0 0 0 1.5px var(--lg2)} .st1 .tc.ztc.zna{box-shadow:none;outline-color:#6A6A6A} .st2 .tc.ztc.zna{outline-color:#C4C4C4}
 /* 운영 정의서 안쪽 일 */
-.zdp p.p{background:none;box-shadow:inset 0 0 0 1.5px #24573E} .zdp p.u{background:none;box-shadow:inset 0 0 0 1.5px var(--lr)} .zdp p.m{background:none;box-shadow:inset 0 0 0 1.5px #333} .zdp p.k{background:none;box-shadow:inset 0 0 0 1.5px #333}
+.zdp p.p{background:var(--fg2);box-shadow:inset 0 0 0 1.5px var(--lg2)} .zdp p.u{background:var(--fr2);box-shadow:inset 0 0 0 1.5px var(--lr2)} .zdp p.m,.zdp p.k{background:var(--fn2);box-shadow:inset 0 0 0 1.5px var(--ln2)}
 /* 고친 화면 */
-.zfx{aspect-ratio:3008/833} i-f{position:absolute;top:0;width:32.64%;height:100%;box-sizing:border-box;border:1.5px solid var(--ln);border-radius:24px} .zfx img{position:relative;border-radius:0} .zfh,.zfc2{background:none} .zfx>.zfr2{background:none}
+.zfx{aspect-ratio:3008/833} i-f{position:absolute;top:0;width:32.64%;height:100%;box-sizing:border-box;background:var(--fn);border:1.5px solid var(--ln);border-radius:24px} .zfx img{position:relative;border-radius:0} .zfh,.zfc2{background:none} .zfx>.zfr2{background:none}
 /* PF-01 */
-.zpl{background:none;box-shadow:inset 0 0 0 1.5px var(--lg)} .zpw{fill:none;stroke:var(--lg);stroke-width:1.5} .zvc{background:#0D0D0D;box-shadow:inset 0 0 0 1.5px var(--lg)} .zqc{background:#0D0D0D} .zfin .ztot .zvc{box-shadow:none}
+.zpl{background:var(--fg);box-shadow:inset 0 0 0 1.5px var(--lg)} .zpw{fill:none;stroke:var(--lg2);stroke-width:1.5} .zvc{background:var(--fg2);box-shadow:inset 0 0 0 1.5px var(--lg2)} .zqc{background:var(--fn2)} .zfin .ztot .zvc{box-shadow:none}
+/* 색을 깐 칸 위의 흐린 글씨는 조금 밝게 */
+.zl2 .zlc span,.zl3 .zlc span:not(.zcw),.zqt span,.xtabs span,.zdp p.m,.zdp p.k,.zm1 span:not(.on){color:#A6A6A6}
+.st1:not(.st2) .zqt .q1,.st2:not(.st3) .zqt .q2,.st3:not(.st4) .zqt .q3,.st4:not(.st5) .zqt .q4,.st5:not(.st6) .zqt .q5,.st6 .zqt .q6,#flow .pin-in:not(.st1) .xtabs .t0,#flow .st1:not(.st2) .xtabs .t1,#flow .st2 .xtabs .t2{color:#0D0D0D}
+.itabs span:not(.on){background:var(--fn);box-shadow:inset 0 0 0 1.5px var(--ln)}
 /* 번지는 빛 제거 */
 .zbx{box-shadow:0 0 0 2.5px var(--mint)} .st1 .zdots i.x,.zfr.z25 i{box-shadow:none} .hl{box-shadow:0 0 0 9999px rgba(0,0,0,.5)}
 /* 95점 배송 옵션: AS-IS 설명 두 장에서 95점 줄에 빨간 테두리 */
 .as .zhot{--sell:var(--buy);--dim:transparent} .split:is([data-stage="3"],[data-stage="4"]) .as .zhot{opacity:0} .split:is([data-stage="1"],[data-stage="2"]) .as .zhot{opacity:1}
+/* ── 그래프 칸은 원 대신 모서리만 살짝 둥근 네모 ── 한 변의 약 1/5만 둥글게. 동그란 번호와 체크 표시는 그래프가 아니라서 그대로 */
+.zdots i{border-radius:5px} .z5 i{border-radius:3px} .zud i{border-radius:8px} .zulg i{border-radius:4px} .zulg .g4 i{border-radius:0} .z5b i{border-radius:5px}
+.zbar,.zbar i{border-radius:3px} .zfr i{border-radius:4px} .gt i:not(.wk){border-radius:3px}
+.znd{border-radius:8px} .zdc{border-radius:3px}
