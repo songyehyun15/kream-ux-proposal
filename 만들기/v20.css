@@ -716,3 +716,8 @@ z-k{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:0;color:#8F8C8
 .rtv i{display:flex;gap:7px;margin-right:-12px} .rtv svg{width:26px;height:35px;fill:#4A4A4A} .rtv svg:first-child{fill:var(--c)}
 .rtl{font-size:18px;font-weight:500;color:var(--ink3);margin-bottom:8px} .rtp{font-size:22px;line-height:1.52;color:var(--ink2);text-wrap:pretty;word-break:keep-all}
 .rtn{margin-top:auto;color:var(--c)} .rta{font-size:26px;line-height:1.42;font-weight:600;letter-spacing:-.02em;color:var(--ink);text-wrap:pretty;word-break:keep-all}
+/* ── 문제별 개선 화면: 한 장면 안에서 설계와 검증 단계(4)에 같은 기능의 다음 화면으로 바뀜 ── */
+.sl .v1,.sl .v2{position:absolute;inset:0;transition:opacity .5s}
+.sl .v1>img,.sl .v2>img{width:100%;height:100%;object-fit:cover;display:block}
+.sl .v2{opacity:0}
+.split[data-stage="4"] .sl .v2{opacity:1} .split[data-stage="4"] .sl .v1{opacity:0}
