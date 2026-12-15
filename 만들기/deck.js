@@ -76,7 +76,7 @@ function splitUpd(sec,local){
   if(sec.dataset.item!==it){ sec.dataset.item=it;
     sec.querySelectorAll(".scr").forEach(function(x){ x.style.transform="translateY(-"+(it*100)+"%)"; }); }
   sec.dataset.stage=best.dataset.stage;
-  sec.querySelectorAll(".itabs span").forEach(function(t){ var i=+t.dataset.i; t.classList.toggle("on",i==it && best.dataset.stage!=="0"); t.classList.toggle("past",i<it); });
+  sec.querySelectorAll(".itabs span").forEach(function(t){ var i=+t.dataset.i; t.classList.toggle("on",i==best.dataset.tab && best.dataset.stage!=="0"); t.classList.toggle("past",i<best.dataset.tab); });
 }
 
 /* ── 장면 훅 ── */

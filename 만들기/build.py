@@ -290,6 +290,15 @@ items = [
       so="두 가격을 나란히 두고, <b>누가 올린 가격</b>인지와 <b>같은 사이즈 최근 거래 평균</b>을 함께 보여 줬습니다.",
       fo=fo("시세, 사이즈 FO", "고른 사이즈 기준으로 <b>두 가격, 최근 30건 평균, 거래 내역</b>을 함께 갱신하고 건수, 기간, 95점 제외를 표시",
             "불러오기에 실패하면 이전 값을 새 값처럼 두지 않고 <b>‘확인 불가’와 ‘다시 시도’</b> 안내", "Product/UX가 평균 제외 기준과 사이즈표 관리", "TC-01, 03, 05, 18 통과")),
+ # 95점 화면에 들어가기 직전: 구매하기를 눌러 나오는 배송 옵션 바텀시트. 아래 95점과 같은 탭(tab 이름이 같으면 한 탭으로 묶임)
+ dict(tab="95점", k="REQ-04 95점, 구매하기의 배송 옵션", a="a_buy", b="p07b_buy95", ah=(13.8,72,81.6,6.9),
+      h='배송 옵션 속 <span class="r">95점</span>을<br>“다른 상품인 건가?”<br>하고 헷갈렸습니다',
+      ev=[("테스트", "P02가 95점과 일반 상품을 번갈아 누름"), ("설문", "“일반 상품은 몇 점인가”")],
+      aha="배송 옵션에는 <u>95점 표시와 가격만</u> 있고, 95점의 뜻과 가격이 다른 이유는 적혀 있지 않았습니다.",
+      qa=("“뭐가 다르죠?”", "AS-IS에서 P01"),
+      so="95점을 고르면 <b>새 상품과의 가격 차이</b>와 <b>하자가 확인된 미착용 상품</b>이라는 뜻을 그 자리에서 보여 줬습니다.",
+      fo=fo("95점 FO, 배송 옵션", "같은 빠른배송의 100점과 95점을 나란히 두고, 95점을 고르면 <b>가격 차이와 95점의 뜻</b>을 표시. 버튼은 ‘구매 가능 상품 보기’로 바뀜",
+            "95점 매물이 없는 사이즈에서는 <b>95점 선택 칸을 표시하지 않음</b>", "검수센터가 95점 판정, 하자 유형, 위치, 크기 입력", "TC-07, 20 통과")),
  dict(tab="95점", k="REQ-04 95점", a="a_95list", b="p05_95sheet",
       h='더 비싼 <span class="r">95점</span>을<br>“더 좋은 상품”으로<br>봤습니다',
       ev=[("인터뷰", "4명 모두 “95점이 뭔데?”"), ("설문", "“95점이 더 비싸니까 검증됐고 더 좋은 건가?”")],
@@ -324,7 +333,8 @@ items = [
             "구매 입찰이 없으면 즉시 판매 비활성, 계산에 실패하면 <b>입력은 지키고 다시 계산</b>", "정책 담당이 등급별 수수료, 페널티율, 발송 기한 관리", "TC-13~17, 21 통과")),
 ]
 GAP = 560
-cards = [f'''<div class="card L" data-stop data-c="540" data-item="0" data-stage="0" style="top:540px">
+TABS = list(dict.fromkeys(it["tab"] for it in items))
+cards = [f'''<div class="card L" data-stop data-c="540" data-item="0" data-tab="0" data-stage="0" style="top:540px">
   <p class="kicker"><z-l>04 문제별 개선 화면</z-l>화면설계서와 프로토타입</p><h2 class="h2">같은 화면,<br>두 버전</h2>
   <p class="isub">왼쪽은 지금의 <b class="r">KREAM</b>,<br>오른쪽은 저희 <b class="g">프로토타입</b>입니다.<br>화면마다 <b>화면설계서</b>의 동작과 예외 기준을<br>함께 봅니다.</p></div>''']
 n = 0
@@ -333,26 +343,27 @@ for i, it in enumerate(items):
         global n
         n += 1
         y = 540 + n * GAP
-        cards.append(f'<div class="card {side}" data-stop data-c="{y}" data-item="{i}" data-stage="{stage}" style="top:{y}px">{body}</div>')
+        cards.append(f'<div class="card {side}" data-stop data-c="{y}" data-item="{i}" data-tab="{TABS.index(it["tab"])}" data-stage="{stage}" style="top:{y}px">{body}</div>')
     c(1, "L", f'<p class="kicker">{it["k"]}</p><h3>{it["h"]}</h3>{ev(*it["ev"])}')
     c(2, "L", aha(it["aha"]) + q(*it["qa"], "qa"))
     c(3, "R", so(it["so"]))
     c(4, "R", it["fo"])
 total_h = 540 + n * GAP + 540
+def _box(x, y, w, h): return f'<i class="zhot" style="left:{x}%;top:{y}%;width:{w}%;height:{h}%"></i>'
 def aslide(it):
     if it["a"]:
-        return f'<div class="sl">{bz(it["a"], "flat")}</div>'
+        return f'<div class="sl">{bz(it["a"], "flat")}{_box(*it["ah"]) if "ah" in it else ""}</div>'
     return '''<div class="sl"><div class="note"><p class="nk">AS-IS 판매 화면은 캡처 없음<br>리뷰와 인터뷰에 기록된 안내</p>
       <p class="nl">페널티 안내</p><p class="nb">최대 15.0%</p>
       <p class="nt">이 거래에서 얼마인지,<br>판매 방식별로 얼마가 남는지는<br>나란히 볼 수 없었습니다</p></div></div>'''
 asl = "".join(aslide(it) for it in items)
 HOT = {"p02_prices":[(9.4,66.1,81.2,16.7,"두 가격과 52,000원 차이")], "p05_95sheet":[(6.3,40.2,87.2,24.6,"95점 뜻, 하자 사진, 같은 사이즈 가격")],
-       "p06_buy":[(3.3,58.6,93.4,26.2,"배송비까지 더한 배송별 총액")], "p10_cancel":[(7.6,53.3,84.8,22.2,"이 거래 기준 취소 조건")],
+       "p07b_buy95":[(5.2,44.2,89.6,24.8,"")], "p06_buy":[(3.3,58.6,93.4,26.2,"배송비까지 더한 배송별 총액")], "p10_cancel":[(7.6,53.3,84.8,22.2,"이 거래 기준 취소 조건")],
        "p14_sell_now":[(3.4,51.8,93.2,17.4,"수수료와 이 거래 페널티 금액"),(3.4,87.1,34.6,6.5,"")]}
 def _hot(name):
     return "".join(f'<i class="zhot" style="left:{x}%;top:{y}%;width:{w}%;height:{h}%">{f"<b>{t}</b>" if t else ""}</i>' for x, y, w, h, t in HOT.get(name, []))
 tsl = "".join(f'<div class="sl"><img src="{img(it["b"])}" alt="">{_hot(it["b"])}</div>' for it in items)
-itabs = "".join(f'<span data-i="{i}">{it["tab"]}</span>' for i, it in enumerate(items))
+itabs = "".join(f'<span data-i="{i}">{t}</span>' for i, t in enumerate(TABS))
 W.append(f'''<section class="sec pin split" id="split" data-title="문제별 개선 화면" data-item="0" data-stage="0" style="height:{total_h}px">
 <div class="pin-in scene dark">
   <div class="phones">
@@ -738,7 +749,7 @@ function stepTo(id,k){ var s=document.getElementById(id); jump(s._top+k*(+s.data
 [].forEach.call(document.querySelectorAll("#iafn .zqt span"),function(e,i){ e.onclick=function(){ stepTo("iafn",i+1); }; });
 [].forEach.call(document.querySelectorAll("#flow .xtabs span"),function(e,i){ e.onclick=function(){ stepTo("flow",i); }; });
 [].forEach.call(document.querySelectorAll("#pf .znd"),function(e){ e.onclick=function(){ stepTo("pf",+e.dataset.c); }; });
-[].forEach.call(document.querySelectorAll("#split .itabs span"),function(e){ e.onclick=function(){ var s=document.getElementById("split"), c=s.querySelector('.card[data-item="'+e.dataset.i+'"][data-stage="1"]'); jump(Math.round(s._top+(+c.dataset.c)-540)); }; });
+[].forEach.call(document.querySelectorAll("#split .itabs span"),function(e){ e.onclick=function(){ var s=document.getElementById("split"), c=s.querySelector('.card[data-tab="'+e.dataset.i+'"][data-stage="1"]'); jump(Math.round(s._top+(+c.dataset.c)-540)); }; });
 /* 발표 중에는 메뉴를 숨김: 마우스를 화면 위쪽에 올릴 때만 메뉴가, 움직일 때만 ↑ 버튼이 잠깐 보임 */
 var navT=0, mX=-1, mY=-1;
 function navHide(ms){ clearTimeout(navT); navT=setTimeout(function(){ hud.classList.remove("znav"); },ms); }
