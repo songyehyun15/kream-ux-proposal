@@ -26,6 +26,8 @@ function layout(){
     else sec.querySelectorAll("[data-stop]").forEach(function(el){
       var c = el.dataset.c!==undefined ? +el.dataset.c : within(el,sec)+el.offsetHeight/2; stops.push(sec._top+c-540); });
     sec._rv=[].slice.call(sec.querySelectorAll(".rv")).map(function(el){ return [el, sec._top+within(el,sec)]; });
+    // 한 STOP 안의 두 번째 정지점: 이 지점에 오면 그 줄에 j2를 붙여 다음 화면으로 넘긴다
+    sec._at=[].slice.call(sec.querySelectorAll(".jat")).map(function(el){ return [el.parentNode, sec._top+within(el,sec)-540]; });
     var jl=sec.querySelector(".jline"); if(jl){ sec._jl=[sec._top+within(jl,sec), jl.offsetHeight]; }
     sec._cards=[].slice.call(sec.querySelectorAll(".card"));
   });
@@ -61,6 +63,7 @@ function render(){
       if(last[sec.id]!==k){ var p=last[sec.id]; last[sec.id]=k; applyStep(sec,sec._pin,k,p); }
     }
     sec._rv.forEach(function(r){ r[0].classList.toggle("in", r[1]+140 < v+1080*0.86); });
+    sec._at.forEach(function(r){ r[0].classList.toggle("j2", v>=r[1]-3); });
     if(sec._jl) sec.style.setProperty("--jp", clamp((mid-sec._jl[0])/sec._jl[1],0,1));
     if(sec._cards.length) splitUpd(sec,local);
   });

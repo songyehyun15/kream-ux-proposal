@@ -57,7 +57,7 @@ def iframe(sid, fid, title, path, steps):
     if path == "seller.html":
         assert doc.count(PT_LINK) == 1
         doc = doc.replace(PT_LINK, ptfont("pretendard_seller"))
-        _i, _j = doc.index('<div class="txt" id="t0">'), doc.index('<div class="txt" id="t9">')
+        _i, _j = doc.index('<div class="txt" id="t0">'), doc.index('<div class="txt" id="t10">')
         # 마지막 가격 설명의 라벨도 본문 뒤에 이어서 편집한다.
         labels = re.findall(r'<div class="chipz"[^>]*>.*?(<small>.*?</small>)', doc[:_i])
         body, *edited = TF.apply(sid, title, "<!--label-->".join([doc[_i:_j], *labels])).split("<!--label-->")
@@ -89,7 +89,10 @@ def bz(name, cls=""):
     return f'<div class="bz {cls}"><img src="{img(name)}" alt=""></div>'
 
 CROP = {"a_detail":(12,905,440,1045),"a_option":(10,330,415,620),"a_buy":(10,850,618,1000),"a_95list":(322,340,622,700),"a_checkout":None,
-        "a_tax":(18,240,612,690),"a_buy95":(20,885,610,1190),"a_warehouse":(30,445,600,590)}
+        "a_tax":(18,240,612,690),"a_buy95":(20,885,610,1190),"a_warehouse":(30,445,600,590),
+        "a_sise_more":(16,525,614,960)}
+# 한 STOP 안에서 한 번 더 누르면 이어지는 화면: 다음 화면, 카메라가 옮겨 갈 영역, 강조 영역, 누르는 곳(628 × 1365 기준)
+JSTEP = {"a_sise_more": ("a_sise_sheet", (16,315,614,740), (16,318,614,478), (313,921))}
 IW, IH = 628, 1365
 def jphone(name):
     if CROP.get(name) is None:
@@ -105,9 +108,19 @@ def jphone(name):
     cx, cy = (x0+x1)/2*k, (y0+y1)/2*k
     Lf, Tf = min(0, max(PWD - SW*s, PWD/2 - s*cx)), PHT/2 - s*cy
     a, bb = L0 - Lf/s, T0 - Tf/s
-    return (f'<div class="jcam" style="--s:{s:.3f};--z0:translate({a:.1f}px,{bb:.1f}px) scale({1/s:.4f})">'
+    box = lambda b: f'left:{b[0]/IW*100:.2f}%;top:{b[1]/IH*100:.2f}%;width:{(b[2]-b[0])/IW*100:.2f}%;height:{(b[3]-b[1])/IH*100:.2f}%'
+    z1, more = "none", ""
+    if name in JSTEP:
+        # 같은 배율에서 카메라만 다음 영역으로 옮기고, 누른 뒤 다음 화면이 아래에서 올라온다
+        nxt, cam2, hl2, (tx, ty) = JSTEP[name]
+        cx2, cy2 = (cam2[0]+cam2[2])/2*k, (cam2[1]+cam2[3])/2*k
+        Lf2, Tf2 = min(0, max(PWD - SW*s, PWD/2 - s*cx2)), PHT/2 - s*cy2
+        z1 = f"translate({Lf2-Lf:.1f}px,{Tf2-Tf:.1f}px)"
+        more = (f'<img class="j2i" src="{img(nxt)}" alt=""><i class="hl h2" style="{box(hl2)}"></i>'
+                f'<b class="jtap" style="left:{tx/IW*100:.2f}%;top:{ty/IH*100:.2f}%"></b>')
+    return (f'<div class="jcam" style="--s:{s:.3f};--z0:translate({a:.1f}px,{bb:.1f}px) scale({1/s:.4f});--z1:{z1}">'
             f'<div class="jsc" style="left:{Lf:.1f}px;top:{Tf:.1f}px;width:{SW*s:.1f}px"><img src="{img(name)}" alt="">'
-            f'<i class="hl" style="left:{x0/IW*100:.2f}%;top:{y0/IH*100:.2f}%;width:{(x1-x0)/IW*100:.2f}%;height:{(y1-y0)/IH*100:.2f}%"></i></div></div>')
+            f'<i class="hl h1" style="{box((x0,y0,x1,y1))}"></i>{more}</div></div>')
 
 def webp(n):
     return "data:image/webp;base64," + base64.b64encode(open(os.path.join(HERE, "img", n + ".webp"), "rb").read()).decode()
@@ -138,18 +151,20 @@ pin("title", "표지", f"""
 iframe("cold", "coldF", "오프닝 창고보관", "intro_team.html", 5)
 
 # ═════════ 2. 구매자 문제 4개 (Must 4)
-stops = [("가격을 본다", "REQ-22 시세", "“지금 사도 되는<br>가격인가?”", "맨 위 188,000원이 몇 사이즈 가격인지, 사는 가격인지 적혀 있지 않음", "a_detail",
-          ["화면|맨 위 <b>188,000원</b>은 EU 45 가격, 270(EU 42.5)은 <b>214,000원</b>", "리뷰|“최저가 하나만 앞에 달랑 … 결국 안 샀어용”"]),
+stops = [("가격을 본다", "REQ-22 시세", "“지금 사도 되는<br>가격인가?”", "옵션을 고르기 전엔 체결 거래도, 거래 내역 더보기를 눌러 본 시세도 여러 사이즈가 섞여 있음", "a_sise_more",
+          ["화면|최근 시세 <b>▲24,000원</b>은 EU 41 <b>219,000원</b>과 EU 44.5 <b>195,000원</b>의 차이", "리뷰|“최저가 하나만 앞에 달랑 … 결국 안 샀어용”"]),
          ("95점을 본다", "REQ-04 95점", "“95점이 뭔데?”", "구매하기에서 95점 <b>213,000원~</b>이 빠른배송 199,000원보다 비싼데, 이유는 적혀 있지 않음", "a_buy95",
           ["인터뷰|<b>4명 모두</b> 95점 가격에 의문", "설문|“95점이 더 비싸니까 검증됐고 더 좋은 건가?”"]),
          ("배송을 고른다", "REQ-08 배송비", "“그래서 결국<br>얼마지?”", "구매하기엔 ‘관부가세 별도’ 한 줄, 관부가세 <b>75,600원</b>은 결제 화면에서 처음 보임", "a_tax",
           ["설문|64명 중 <b>28명</b>이 결제 단계까지 가서 비교", "설문|64명 중 <b>23명</b>이 추가 비용을 결제 때 처음 앎"]),
          ("결제한다", "REQ-12 배송과 반품", "“어디로 오지?<br>취소는?”", "창고보관 옆엔 ‘배송 없이 빠른 판매’뿐, 집으로 오지 않는다는 말은 없음", "a_warehouse",
           ["인터뷰|<b>3/4명</b> 거래 조건 혼란, P02는 상품이 <b>창고로</b> 감", "리뷰|“창고보관을 고른 뒤 취소하면서 보관 비용이 든다는 걸 알았다”"])]
+# STOP 안에 이어지는 화면이 있으면 같은 줄에 정지점을 하나 더 둔다
+JAT = '<i class="jat" data-stop></i>'
 rows = "".join(f'''<div class="jr rv" data-stop>
   <div class="jt"><p class="je"><b>STOP {i+1:02d}</b>{a}<span class="rq2">{rq}</span></p><p class="sq">{b}</p><p class="sd"><span>지금 화면에서는</span>{c}</p>
     <div class="jev"><span>근거</span>{"".join("<p><z-s>" + x.replace("|", "</z-s>", 1) + "</p>" for x in evs)}</div></div>
-  <div class="jp">{jphone(d)}<span class="tg"><z-l>AS-IS</z-l>실제 KREAM 화면</span></div></div>''' for i, (a, rq, b, c, d, evs) in enumerate(stops))
+  <div class="jp">{jphone(d)}<span class="tg"><z-l>AS-IS</z-l>실제 KREAM 화면</span></div>{JAT if d in JSTEP else ""}</div>''' for i, (a, rq, b, c, d, evs) in enumerate(stops))
 W.append(f'''<section class="sec free" id="journey" data-title="구매자 문제 4개">
 <div class="jhead" data-stop><p class="kicker"><z-l>01 문제</z-l>구매자, Must 4개</p>
   <h2 class="h">거래가 낯선 구매자는<br>결제까지 <span class="r">네 번</span> 멈춥니다</h2>
@@ -158,8 +173,8 @@ W.append(f'''<section class="sec free" id="journey" data-title="구매자 문제
 <div class="jend rv" data-stop><div><p class="je"><b>NEXT</b>판매자</p><p class="jg">같은 신발을<br><span class="r">파는 사람</span>도 멈췄습니다</p></div></div>
 </section>''')
 
-# ═════════ 3. 판매자 문제 — 판매자 시네마틱(문제 부분 t0~t7까지만)
-iframe("seller", "sellerF", "판매자 문제 18만 원", "seller.html", 8)
+# ═════════ 3. 판매자 문제 — 판매자 시네마틱(문제 부분 t0~t9까지만)
+iframe("seller", "sellerF", "판매자 문제 18만 원", "seller.html", 9)
 
 # ═════════ 4. 핵심 문제 한 문장
 _dots = "".join(f'<i class="{"x" if i < 23 else ""}" style="--d:{i}"></i>' for i in range(64))

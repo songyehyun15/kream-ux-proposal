@@ -721,3 +721,15 @@ z-k{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:0;color:#8F8C8
 .sl .v1>img,.sl .v2>img{width:100%;height:100%;object-fit:cover;display:block}
 .sl .v2{opacity:0}
 .split[data-stage="4"] .sl .v2{opacity:1} .split[data-stage="4"] .sl .v1{opacity:0}
+
+/* ── 구매자 문제 STOP 안에서 한 번 더 누르면: 버튼을 누르고 다음 화면이 아래에서 올라온다 ── */
+.jat{position:absolute;left:0;top:calc(50% + 12px);width:1px;height:0;pointer-events:none}
+.jsc .j2i{position:absolute;left:0;top:0;width:100%;transform:translateY(101%);transition:transform .6s cubic-bezier(.2,.85,.25,1)}
+.jr.in.j2 .j2i{transform:none;transition-delay:.55s}
+.jr.in.j2 .jcam{transform:var(--z1);transition-delay:.8s}
+.jr.in .hl.h2{opacity:0;transition-delay:0s}
+.jr.in.j2 .hl.h1{opacity:0;transition-delay:0s}
+.jr.in.j2 .hl.h2{opacity:1;transition-delay:1.8s}
+.jtap{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:3px solid #1FCC80;background:#1FCC8040;box-shadow:0 0 22px #1FCC80;opacity:0;z-index:5;pointer-events:none}
+.jr.in.j2 .jtap{animation:jtp 1.1s ease-out .1s both}
+@keyframes jtp{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
