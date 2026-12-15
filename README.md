@@ -25,9 +25,6 @@
 | 37~43 | IA + 기능정의서 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/09%20IA%20%2B%20%EA%B8%B0%EB%8A%A5%EC%A0%95%EC%9D%98%EC%84%9C%20%2837~43%EC%AA%BD%29.txt) |
 | 44~46 | User Flow | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/10%20User%20Flow%20%2844~46%EC%AA%BD%29.txt) |
 | 47~71 | 문제별 개선 화면 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/11%20%EB%AC%B8%EC%A0%9C%EB%B3%84%20%EA%B0%9C%EC%84%A0%20%ED%99%94%EB%A9%B4%20%2847~71%EC%AA%BD%29.txt) |
-| 72~73 | 사용자 테스트 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/12%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%2872~73%EC%AA%BD%29.txt) |
-| 74~77 | 테스트에서 바꾼 기준 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/13%20%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EB%B0%94%EA%BE%BC%20%EA%B8%B0%EC%A4%80%20%2874~77%EC%AA%BD%29.txt) |
-| 78~80 | 테스트 뒤 고친 화면 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/14%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EB%92%A4%20%EA%B3%A0%EC%B9%9C%20%ED%99%94%EB%A9%B4%20%2878~80%EC%AA%BD%29.txt) |
 | 81~83 | 테스트 케이스 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/15%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%BC%80%EC%9D%B4%EC%8A%A4%20%2881~83%EC%AA%BD%29.txt) |
 | 84~94 | PF-01 구매 핵심 흐름 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/16%20PF-01%20%EA%B5%AC%EB%A7%A4%20%ED%95%B5%EC%8B%AC%20%ED%9D%90%EB%A6%84%20%2884~94%EC%AA%BD%29.txt) |
 | 95~97 | 목표 대비 결과표 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/17%20%EB%AA%A9%ED%91%9C%20%EB%8C%80%EB%B9%84%20%EA%B2%B0%EA%B3%BC%ED%91%9C%20%2895~97%EC%AA%BD%29.txt) |

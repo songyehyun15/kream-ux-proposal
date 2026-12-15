@@ -58,7 +58,12 @@ def iframe(sid, fid, title, path, steps):
         assert doc.count(PT_LINK) == 1
         doc = doc.replace(PT_LINK, ptfont("pretendard_seller"))
         _i, _j = doc.index('<div class="txt" id="t0">'), doc.index('<div class="txt" id="t9">')
-        doc = doc[:_i] + TF.apply(sid, title, doc[_i:_j]) + doc[_j:]
+        # 마지막 가격 설명의 라벨도 본문 뒤에 이어서 편집한다.
+        labels = re.findall(r'<div class="chipz"[^>]*>.*?(<small>.*?</small>)', doc[:_i])
+        body, *edited = TF.apply(sid, title, "<!--label-->".join([doc[_i:_j], *labels])).split("<!--label-->")
+        doc = doc[:_i] + body + doc[_j:]
+        for old, new in zip(labels, edited):
+            doc = doc.replace(old, new, 1)
         # 라벨 · 설명표까지 프리텐다드로 (실제 KREAM 앱 화면 위에 덧댄 가격 글자만 앱 폰트 유지)
         doc = doc.replace("</style>\n</head>", "</style></head>") if "</style>\n</head>" in doc else doc
         assert doc.count("</head>") == 1
@@ -223,9 +228,9 @@ pin("scope", "스코프 + 결과 한 줄", """
   <div class="zdl" data-s="1"><span>DECISION LOG</span>
     <p class="zdl0">처음엔 <b>구성품 포함 여부</b>를 Must로 두었습니다. 세 조사에 다시 대 보니</p>
     <div class="zmeter"><p><b>설문</b><i class="ok">34.8%<small>구매 경험자 46명 중 16명</small></i></p><p><b>인터뷰</b><i>0명</i></p><p><b>리뷰</b><i>0건</i></p></div>
-    <p>근거가 <b class="r">한 곳뿐</b>이라 구성품은 Won’t로 내리고, <b>가격의 뜻</b>으로 돌아왔습니다</p></div>
+    <p data-s="2">근거가 <b class="r">한 곳뿐</b>이라 구성품은 Won’t로 내리고, <b>가격의 뜻</b>으로 돌아왔습니다</p></div>
 </div>
-<div class="one" data-s="2"><span>결과 한 줄</span><p>40번의 과업 중 도움 없이 성공한 횟수가 <b>13번에서 37번</b>으로 늘었고, 9개 중 <b>7개를 반영</b>했습니다.<small>03번은 제외, 1개는 실서비스에서 확인</small></p></div>""")
+""")
 
 # ═════════ 7. 요구사항정의서
 R = [("m","REQ-22","시세","구매자가 즉시 구매가, 즉시 판매가, 최근 거래가의 차이를 알고 지금 가격이 적당한지 판단할 수 있어야 한다","화면|판매가 130,000원이 구매가 102,000원보다 높음","가격 판단 5명 중 4명 이상"),
@@ -251,13 +256,12 @@ pin("req", "요구사항정의서", f"""
 <div class="hdr"><p class="kicker g"><z-l>03 설계</z-l>요구사항 정의서 v4</p>
 <h2 class="h2">요구사항 8개 중 <span class="g">6개</span>를 프로토타입으로 검증합니다</h2></div>
 <div class="zrh"><span><z-l>근거</z-l>어디서 봤나</span><span></span><span><z-l>요구사항</z-l>무엇을 할 수 있어야 하나</span><span></span><span><z-l>통과 기준</z-l>무엇으로 확인하나</span></div>
-<div class="zrt">{trs}</div>
-<p class="rqn zrn" data-s="2">Must 4개, Should 1개, Could 1개, Won’t 2개. 구매자 문제 4개가 Must, 판매자 문제가 Should입니다. REQ-15(정책, 거래 시스템, 거래 후 CS, 로그인, 알림)는 범위 밖, 해당 App Store 리뷰 69건.</p><i data-s="1"></i>""")
+<div class="zrt">{trs}</div>""", steps=2)
 
 # ═════════ 8. IA + 기능정의서
 F = [("REQ-22 시세", [("F-01","옵션 기준 시세","Enabling","다른 옵션 가격을 같은 기준으로 오해하지 않음"),("F-02","세 가격 관계 표시","Core","세 가격이 왜 다른지 설명함"),("F-03","최근 거래 기준과 위치","Core","같은 옵션 최근 평균과 비교해 지금 가격을 판단")]),
      ("REQ-04 95점", [("F-04","95점 의미 안내","Core","95점이 무엇인지 설명함"),("F-05","상태와 가격 분리 비교","Core","비싼 상품을 더 좋은 상태로 추정하지 않음")]),
-     ("REQ-08 배송비", [("F-06","예상 총부담액 비교","Core","결제 화면을 오가지 않고 비교함"),("F-07","관부가세 납부 안내","Enabling, Mandated","모르는 비용을 0원으로 착각하지 않음")]),
+     ("REQ-08 배송비", [("F-06","예상 총부담액 비교","Core","결제 화면을 오가지 않고 비교함"),("F-07","관부가세 납부 안내","Enabling, Mandated","옵션을 고를 때 추가 금액을 미리 확인함")]),
      ("REQ-12 배송과 반품", [("F-08","배송 결과 비교","Core","집 배송과 창고 입고를 구분함"),("F-09","취소와 반품 조건 확인","Enabling, Mandated","언제까지 취소되는지 설명함")]),
      ("REQ-16 판매", [("F-10","판매 방식과 받을 금액","Core","받을 금액으로 판매 방식을 고름"),("F-11","페널티 사유와 부담액","Enabling, Mandated","상황별 부담을 알고 판매를 정함")]),
      ("REQ-19 옵션", [("F-12","환산과 실측 연결","Supporting","다른 사이트 없이 옵션 근거를 말함"),("F-13","리뷰 핏 통계 연결","Supporting","리뷰와 실측을 함께 보고 고름")])]
@@ -424,76 +428,7 @@ W.append(f'''<section class="sec pin split" id="split" data-title="문제별 개
 <div class="cards">{''.join(cards)}</div>
 </section>''')
 
-# ═════════ 11. 사용자 테스트 — 11/17 본 테스트
-UT = [("T1 사이즈","REQ-19","2","4",""),("T2 시세 판단","REQ-22","3","4",""),("T3 가격 역전","REQ-22","1","3","bad"),("T4 95점","REQ-04","0","5",""),
-      ("T5 배송비 비교","REQ-08","1","5",""),("T6 배송과 취소","REQ-12","1","3","bad"),("T7-1 판매 금액","REQ-16","3<small>/3 기록</small>","2<small>/3 기록</small>","mis"),("T7-2 페널티","REQ-16","2<small>/4 기록</small>","3","bad")]
-# 11/17 본 테스트 — 과업별 성공 인원(○만) · 미기록은 점선
-UTD = [("T1 사이즈","REQ-19",(2,5),(4,5),""),("T2 시세 판단","REQ-22",(3,5),(4,5),""),("T3 가격 역전","REQ-22",(1,5),(3,5),"bad"),("T4 95점","REQ-04",(0,5),(5,5),""),
-       ("T5 배송비 비교","REQ-08",(1,5),(5,5),""),("T6 배송과 취소","REQ-12",(1,5),(3,5),"bad"),("T7-1 판매 금액","REQ-16",(3,3),(2,3),"mis"),("T7-2 페널티","REQ-16",(2,4),(3,5),"bad")]
-def _dots5(ok, rec, cls, base):
-    return "".join(f'<i class="{cls if j < ok else ("zn" if j >= rec else "")}" style="--d:{base+j}"></i>' for j in range(5))
-utr = ""
-for r, (a_, rq, (ao, ar), (bo, br), c) in enumerate(UTD):
-    note = "기준 미달" if c == "bad" else ("미기록 2명" if c == "mis" else "")
-    utr += (f'<div class="zur {c}"><p class="zut">{a_}<small>{rq}</small></p>'
-            f'<div class="zud a">{_dots5(ao, ar, "ok", r*2)}<b>{ao}</b></div>'
-            f'<div class="zud b">{_dots5(bo, br, "ok", 16 + r*2)}<b>{bo}</b><span class="zgl"></span></div><p class="zuv">{note}</p></div>')
-pin("test", "사용자 테스트", f"""
-<div class="hdr"><p class="kicker"><z-l>05 검증</z-l>사용자 테스트, 11/17 본 테스트</p>
-<h2 class="h2">5명에게 <span class="r">같은 과업</span>을 개선 전과 개선 후 화면으로 줬습니다</h2></div>
-<div class="zut-w">
-  <div class="zum">
-    <div class="zppl5">{"".join(f'<span><svg viewBox="0 0 24 32"><circle cx="12" cy="7" r="6"/><path d="M1 31c0-8 4.5-13 11-13s11 5 11 13z"/></svg><em>P0{i+1}</em></span>' for i in range(5))}</div>
-    <p class="zum-t">상품과 거래 방식이 낯선<br><b>구매, 판매 사용자 5명</b></p>
-    <ul>
-      <li><b>과업 8개</b><span>요구사항 6개를 실제 행동으로 (T1 ~ T7-2)</span></li>
-      <li><b>순서</b><span>같은 과업을 <strong>AS-IS 다음 TO-BE</strong> 순서로</span></li>
-      <li><b>판정</b><span>도움 없이 끝낸 <strong>○만 성공</strong>, △와 ×는 실패</span></li>
-      <li><b>기록</b><span>성공, 시간, 오류, 탐색 횟수, 그때 한 말</span></li>
-    </ul>
-  </div>
-  <div class="zuc" data-s="1">
-    <div class="zuh"><span>과업과 요구사항</span><span><z-l>AS-IS</z-l>개선 전</span><span><z-l>TO-BE</z-l>개선 후 <em>목표 5명 중 4명</em></span><span></span></div>
-    {utr}
-    <div class="zulg"><span><i class="ok"></i>도움 없이 성공</span><span><i></i>실패 (△, ×)</span><span><i class="zn"></i>기록 없음</span><span class="g4"><i></i>목표선 5명 중 4명</span></div>
-  </div>
-</div>""")
-# 전환점 — 테스트에서 배운 것
-def _g3(n): return "".join(f'<i class="{"ok" if j < n else ""}"></i>' for j in range(5))
-pin("turn", "테스트에서 바꾼 기준", f"""
-<p class="kicker"><z-l>05 검증</z-l>본 테스트 이후 회고</p>
-<h2 class="h">숫자는 늘렸는데,<br><span class="r2">뜻은 설명하지 못했습니다</span></h2>
-<div class="ztn" data-s="1">
-  <div class="ztg"><div class="z5b">{_g3(3)}</div><b>3<small>/5</small></b><span>가격 역전 이유</span></div>
-  <div class="ztg"><div class="z5b">{_g3(3)}</div><b>3<small>/5</small></b><span>받는 곳과 취소</span></div>
-  <div class="ztg"><div class="z5b">{_g3(3)}</div><b>3<small>/5</small></b><span>판매 페널티</span></div>
-  <p>평균가, 수수료, 페널티를 더하는 사이<br>상품 상세에서 <b>즉시 판매가 칸이 빠졌습니다</b></p>
-</div>
-<div class="zsw" data-s="2"><p><z-k>처음 기준</z-k><span class="zold">보여 주었는가<i></i></span></p><p><z-k>바꾼 기준</z-k><span class="znew">이해하고 선택할 수 있는가</span></p></div>
-<div class="zrule" data-s="3">
-  <div class="zsym"><span class="o">○<em>자기 말로 설명</em></span><span class="t">△<em>부분 성공</em></span><span class="x">×<em>실패</em></span></div>
-  <p class="zrl">성공은 ○만, <b>△는 실패로 셉니다</b></p>
-  <div class="zpipe"><span><b>1</b>8곳 다시 고침</span><span><b>2</b>5명 추가 테스트 (12/1)</span><span><b>3</b>최종 배포본 검증 (12/8)</span></div>
-</div>""")
-
-# ═════════ 12. 테스트 뒤 고친 화면 · TC
-pin("fix", "테스트 뒤 고친 화면", f"""
-<div class="hdr"><p class="kicker"><z-l>05 검증</z-l>테스트 뒤 고친 화면</p>
-<h2 class="h2">빠졌던 <span class="r">즉시 판매가</span>를 상품 상세에 다시 꺼냈습니다</h2></div>
-<div class="fixi zfx"><i-f style="left:0"></i-f><i-f style="left:33.68%"></i-f><i-f style="left:67.36%"></i-f><img src="{webp('x_fix')}" alt="본 테스트판 R68, 테스트 뒤 R71, 최종 프로토타입 순서">
-  <p class="zfh" style="left:1.25%"><b>본 테스트판 R68</b>본 테스트 때</p><p class="zfh" style="left:34.9%"><b>테스트 뒤 R71</b>11/17</p><p class="zfh" style="left:68.6%"><b>최종 프로토타입</b>12/1</p>
-  <p class="zfc2" style="left:1.25%;top:82%">즉시 구매가, 즉시 판매가, 최근 거래가 세 칸</p><p class="zfc2" style="left:34.9%;top:82%">세 칸을 빼고 아래 시세엔 구매자 안내만 남기고<br>판매가는 하단 버튼에만 표시</p><p class="zfc2" style="left:68.6%;top:60.5%">즉시 구매가와 즉시 판매가를 나란히,<br>고른 옵션 기준으로 바뀜</p>
-  <i class="zfr1" style="left:2.6%;top:60.6%;width:27.4%;height:14.6%"><b>세 칸</b></i>
-  <i class="zfr2" style="left:35.6%;top:62.0%;width:28.8%;height:13.4%"><b>즉시 판매가 칸이 빠짐</b></i>
-  <i class="zfr3" style="left:69.0%;top:18.6%;width:22.4%;height:10.6%"><b>두 가격 칸으로 복귀</b></i></div>
-<div class="dl4 zdl4" data-s="1">
-  <div><em>처음 가정</em><p>시세는 ‘평균보다 싼가’<br>한 문장이면 충분하다</p></div>
-  <div><em>확인한 근거</em><p>두 테스트 모두 판매 과업이<br>구매가와 판매가 비교를 재지 않음</p></div>
-  <div><em>조정한 것</em><p>상세 가격 영역의 문장을<br><b>두 가격 칸</b>으로</p></div>
-  <div><em>달라지는 점</em><p>최근 거래가는 아래<br>‘최근 30건 평균 거래가’ 줄에서</p></div>
-</div>
-<div class="fx4" data-s="2"><b>함께 고친 화면설계서</b><span><i>FO10-01</i>사이즈 KR, EU 병기</span><span><i>FO10-02</i>배송별 총액 펼침</span><span><i>FO10-03</i>고른 배송의 취소 조건 시트</span><span><i>FO10-04</i>페널티 요약과 상세 정책</span></div>""")
-
+# ═════════ 테스트 케이스
 TCG = [("REQ-22","시세",[("01",1),("03",1),("05",1),("18",1),("04",0)]),("REQ-19","사이즈",[("02",1),("19",1)]),
        ("REQ-04","95점",[("06",1),("07",1),("20",1),("08",0)]),("REQ-08","배송 총액",[("09",1),("10",0)]),
        ("REQ-12","받는 곳과 취소",[("11",1),("12",1)]),("REQ-16","판매",[("13",1),("14",1),("15",1),("16",1),("17",1),("21",1)])]
@@ -706,9 +641,8 @@ for ph, rs in WB:
 pin("wbs", "WBS", f"""
 <div class="hdr"><p class="kicker g"><z-l>07 WBS</z-l>실행계획</p>
 <h2 class="h2">15주, 결과물 15개를 <span class="g">담당, 기간, 완료 기준</span>으로 나눴습니다</h2></div>
-<div class="wbs zwb">{wr}<div class="zrp" style="left:calc(730px + (100% - 730px) * {pos('11.17')/100:.4f});width:calc((100% - 730px) * {(pos('12.8')-pos('11.17'))/100:.4f})"><span><z-l>계획에 없던 일</z-l>8곳 재수정, 12/1 추가 테스트, 12/8 최종 검증</span></div></div>
-<div class="msr"><span><b>M1</b>10/1 문제와 범위 확정</span><span><b>M2</b>10/8 요구사항 확정</span><span><b>M3</b>10/29 중간보고</span><span><b>M4</b>11/17 User Test 완료</span><span><b>M5</b>12/17 완료보고</span></div>
-<p class="wact zwact" data-s="1"><z-l>계획과 달라진 점</z-l>11/17 테스트 뒤 회고에서 기준을 바꿔 <b>8곳 재수정, 5명 추가 테스트(12/1), 최종 배포본 검증(12/8)</b>을 마무리 단계에 더했습니다.</p>""")
+<div class="wbs zwb">{wr}</div>
+<div class="msr"><span><b>M1</b>10/1 문제와 범위 확정</span><span><b>M2</b>10/8 요구사항 확정</span><span><b>M3</b>10/29 중간보고</span><span><b>M4</b>11/17 User Test 완료</span><span><b>M5</b>12/17 완료보고</span></div>""")
 
 # ═════════ 17. 회고 + R&R
 _K = "#191613"
@@ -755,7 +689,7 @@ tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
 assert tpl.count(PT_LINK) == 1
 tpl = tpl.replace(PT_LINK, ptfont("pretendard_deck"))
 js = open(os.path.join(HERE, "deck.js"), encoding="utf-8").read()
-js = re.sub(r"var CH=\{[^}]*\};", "var CH={journey:1,seller:1,research:1,goal:2,scope:2,req:3,iafn:3,flow:3,split:4,test:5,turn:5,fix:5,tc:5,pf:5,result:5,honest:6,next:6,wbs:7,learn:7};", js)
+js = re.sub(r"var CH=\{[^}]*\};", "var CH={journey:1,seller:1,research:1,goal:2,scope:2,req:3,iafn:3,flow:3,split:4,tc:5,pf:5,result:5,honest:6,next:6,wbs:7,learn:7};", js)
 assert "journey:1,seller:1" in js
 _sl = js.index('(function(){ var f=document.getElementById("sellerF");'); _sl = js.index("\n", _sl) + 1
 js = js[:_sl] + 'var outK=0,endOn=false;hooks.end=function(k){ outK=k; var f=document.getElementById("outroF"); if(f&&f.contentWindow) f.contentWindow.postMessage({outro:k},"*"); };\n(function(){ var f=document.getElementById("outroF"); if(f) f.addEventListener("load",function(){ f.contentWindow.postMessage({outro:outK},"*"); }); })();\n' + js[_sl:]
