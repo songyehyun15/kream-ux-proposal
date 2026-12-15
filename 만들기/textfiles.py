@@ -149,6 +149,9 @@ def apply(sid, title, body):
 
 def finish(order):
     if errors: sys.exit(f"\n글자 파일에 고칠 곳이 {len(errors)}군데 있어요. 링크는 바꾸지 않고 그대로 둡니다.")
+    print("글자 파일", sum(1 for d in done.values() if d[2]), "개를 읽었어요")
+    for sid, d in done.items():
+        if not d[2] and not SYNC: warn(f"{d[0]} 장면의 글자 파일을 찾지 못해서 원래 글을 썼어요")
     if not SYNC: return
     pages = json.load(open(os.path.join(HERE, "쪽.json"), encoding="utf-8")) if os.path.exists(os.path.join(HERE, "쪽.json")) else {}
     os.makedirs(DIR, exist_ok=True); table = ["| 쪽 | 장면 | |", "|---|---|---|"]
