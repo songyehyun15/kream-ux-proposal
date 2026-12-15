@@ -33,7 +33,7 @@ function layout(){
   maxV=Math.max(0,world.offsetHeight-1080); v=clamp(v,0,maxV); render();
 }
 function fit(){
-  S=Math.min(innerWidth/1920, innerHeight/1080); var W=Math.max(1920,innerWidth/S); document.documentElement.style.setProperty("--W",W+"px"); document.documentElement.style.setProperty("--mx",(110+(W-1920)*0.4)+"px"); ox=(innerWidth-W*S)/2; oy=(innerHeight-1080*S)/2;
+  var stage=fitStage(); S=stage.scale; ox=stage.x; oy=stage.y;
   hud.style.transform="translate("+ox+"px,"+oy+"px) scale("+S+")"; layout();
 }
 
@@ -134,5 +134,6 @@ function toggleOv(o){ var open=o===undefined?!ov.classList.contains("open"):o; o
 addEventListener("resize",fit);
 fit();
 var h=parseInt(location.hash.slice(1),10); if(!isNaN(h)&&stops[h-1]!==undefined) go(stops[h-1],true);
+document.documentElement.classList.remove("starting");
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ var si=0; for(var i=0;i<stops.length;i++) if(stops[i]<=v+3) si=i; layout(); v=stops[si]||0; render(); });
 })();
