@@ -659,8 +659,8 @@ pin("honest", "최종 반영 범위와 한계", f"""
   <div class="zc zc3" data-s="3"><p class="zck">실제 결제 화면과 표기 대조 (12/7)</p><p class="zcb"><s>예상 관부가세</s><b>관부가세</b></p><p>FAQ만 보고 “예상”을 붙였지만 실제 KREAM 결제 화면은 관부가세를 총액에 포함해, <b>사용자가 보는 화면</b>을 따랐습니다.</p></div>
 </div>""")
 
-# ═════════ 15. 다음 단계 + 운영 정의서
-pin("next", "다음 단계 + 운영 정의서", """
+# ═════════ 15. 다음 단계
+pin("next", "다음 단계", """
 <div class="hdr"><p class="kicker"><z-l>06 다음 단계</z-l>운영 정의서</p>
 <h2 class="h2">화면을 바꾸면, <span class="g">운영이 지킬 기준</span>도 함께 정해야 합니다</h2></div>
 <div class="nx">
@@ -669,18 +669,12 @@ pin("next", "다음 단계 + 운영 정의서", """
     <li><b>02</b><div><p>실서비스에서 TC-04, 08, 10 실패 상황 확인</p><span>시세 응답 실패, 사진 없는 95점 매물, 세금 조회 실패를 만들어 표시 확인</span></div></li>
     <li><b>03</b><div><p>운영안과 화면 문구 맞추기</p><span>‘100점’ 라벨 용어, 해외 발송 후<br>‘취소 불가’와 ‘고객센터 문의’ 혼재 정리</span></div></li>
   </ol></div>
-  <div class="op zop" data-s="1"><h4><z-l>운영 정의서</z-l>출시되면 네 부서의 일이 이렇게 바뀝니다</h4>
-    <div class="zdp">
-      <div style="--d:0"><b>Product/UX<small>기획, 화면</small></b><p class="p">시세 평균 기준 정하기</p><p class="p">수수료나 배송비가 바뀌면 화면 숫자 고치기</p><p class="p">브랜드별 사이즈표 관리</p><p class="m">정책이 바뀔 때마다 화면을 찾아 고치던 일</p></div>
-      <div style="--d:1"><b>검수센터<small>상품 검수</small></b><p class="p">95점 흠집 기록<br>종류, 위치, 크기</p><p class="p">흠집 사진 올리기</p></div>
-      <div style="--d:2"><b>CS<small>고객 상담</small></b><p class="p">결제 전 화면 문구를 근거로 답하기</p><p class="p">페널티 이의는 검수센터와 물류에 확인 요청</p><p class="m">관부가세와 창고보관 문의</p></div>
-      <div style="--d:3"><b>정책 담당<small>수수료, 배송, 페널티</small></b><p class="p">값이 바뀌면 Product/UX에 알리기</p><p class="k">정책을 정하는 일은 그대로</p></div>
-    </div>
-    <div class="zlg3"><span class="p">새로 하는 일</span><span class="m">줄어드는 일</span><span class="k">그대로</span></div>
-    <p class="zone">줄어드는 일은 <b>몰라서 생기던 문의</b>입니다.</p>
-    <p class="opn"><b>결제, 통관, 정산 절차는 지금 방식 그대로입니다.</b> 새 관리 화면 없이 기존 도구에 흠집 입력 칸과 사이즈표 관리 칸만 더하고, 기준값(수수료, 배송비, 취소, 보관, 세율)이 바뀌면 관련 화면을 함께 고칩니다.</p>
-  </div>
 </div>""")
+
+# ═════════ 15-2. 운영 정의서: 부서 네 곳의 지금 화면과 출시 후 화면 (ops.html · ops.css · ops.js)
+ops = open(os.path.join(HERE, "ops.html"), encoding="utf-8").read().strip()
+pin("ops", "운영 정의서", re.sub(r"@(ops_c\d)@", lambda m: img(m.group(1)), ops), steps=8)
+OPSCSS = open(os.path.join(HERE, "ops.css"), encoding="utf-8").read() + "".join(f".im-{n}{{content:url({img(n)})}}" for n in sorted(set(re.findall(r"im-(ops_\w+)", ops))))
 
 # ═════════ 16. WBS
 WK = ["9/3","9/10","9/17","9/24","10/1","10/8","10/15","10/22","10/29","11/5","11/12","11/19","11/26","12/3","12/10","12/17"]
@@ -770,7 +764,7 @@ tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
 assert tpl.count(PT_LINK) == 1
 tpl = tpl.replace(PT_LINK, ptfont("pretendard_deck"))
 js = open(os.path.join(HERE, "deck.js"), encoding="utf-8").read()
-js = re.sub(r"var CH=\{[^}]*\};", "var CH={journey:1,seller:1,research:1,goal:2,scope:2,req:3,iafn:3,flow:3,split:4,tc:5,pf:5,result:5,goalres:5,honest:6,next:6,wbs:7,retro:7,learn:7};", js)
+js = re.sub(r"var CH=\{[^}]*\};", "var CH={journey:1,seller:1,research:1,goal:2,scope:2,req:3,iafn:3,flow:3,split:4,tc:5,pf:5,result:5,goalres:5,honest:6,next:6,ops:6,wbs:7,retro:7,learn:7};", js)
 assert "journey:1,seller:1" in js
 _sl = js.index('(function(){ var f=document.getElementById("sellerF");'); _sl = js.index("\n", _sl) + 1
 js = js[:_sl] + 'var outK=0,endOn=false;hooks.end=function(k){ outK=k; var f=document.getElementById("outroF"); if(f&&f.contentWindow) f.contentWindow.postMessage({outro:k},"*"); };\n(function(){ var f=document.getElementById("outroF"); if(f) f.addEventListener("load",function(){ f.contentWindow.postMessage({outro:outK},"*"); }); })();\n' + js[_sl:]
@@ -822,6 +816,7 @@ addEventListener("mousemove",function(e){
   if(e.clientY<innerHeight*.1){ hud.classList.add("znav"); navHide(2500); }
   else if(hud.classList.contains("znav")&&e.clientY>innerHeight*.14) navHide(250); });
 document.documentElement.addEventListener("mouseleave",function(){ navHide(400); });
+""" + open(os.path.join(HERE, "ops.js"), encoding="utf-8").read() + """
 addEventListener("resize",fit);
 fit();""")
 for _a, _b in [('else if(k==="Home") go(0); else if(k==="End") go(maxV);', 'else if(k==="Home") jump(0); else if(k==="End") jump(stops[stops.length-1]);\n  else if(k>="1"&&k<="7") toChap(+k);'),
@@ -840,7 +835,7 @@ for st in range(1, 5):
         gen.append(f'.split[data-stage="{st}"] .zs{n}{{color:{col if cur else "var(--ink2)"}}}.split[data-stage="{st}"] .zs{n} i{{background:{col}}}')
 for r in range(2, 20):
     gen.append(f"#wbs.zon .zwb .wr:nth-child({r}) .gt i:not(.wk){{transition-delay:{.15 + (r-2)*.07:.2f}s}}")
-css += "\n" + "\n".join(gen) + "\n" + PFVARS
+css += "\n" + "\n".join(gen) + "\n" + PFVARS + "\n" + OPSCSS
 # 굵기는 400 · 600 · 700만 쓴다
 _w = lambda t: re.sub(r"font:(?:800|900) ", "font:700 ", re.sub(r"font-weight:(?:800|900)\b", "font-weight:700", t))
 css = _w(css); tpl = _w(tpl)

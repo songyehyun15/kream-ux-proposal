@@ -30,10 +30,11 @@
 | 96~98 | 목표 대비 결과표 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/14%20%EB%AA%A9%ED%91%9C%20%EB%8C%80%EB%B9%84%20%EA%B2%B0%EA%B3%BC%ED%91%9C%20%2896~98%EC%AA%BD%29.txt) |
 | 99 | 처음 정한 목표 9개의 결과 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/15%20%EC%B2%98%EC%9D%8C%20%EC%A0%95%ED%95%9C%20%EB%AA%A9%ED%91%9C%209%EA%B0%9C%EC%9D%98%20%EA%B2%B0%EA%B3%BC%20%2899%EC%AA%BD%29.txt) |
 | 100~103 | 최종 반영 범위와 한계 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/16%20%EC%B5%9C%EC%A2%85%20%EB%B0%98%EC%98%81%20%EB%B2%94%EC%9C%84%EC%99%80%20%ED%95%9C%EA%B3%84%20%28100~103%EC%AA%BD%29.txt) |
-| 104~105 | 다음 단계 + 운영 정의서 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/17%20%EB%8B%A4%EC%9D%8C%20%EB%8B%A8%EA%B3%84%20%2B%20%EC%9A%B4%EC%98%81%20%EC%A0%95%EC%9D%98%EC%84%9C%20%28104~105%EC%AA%BD%29.txt) |
-| 106 | WBS | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/18%20WBS%20%28106%EC%AA%BD%29.txt) |
-| 107 | 회고, 다음에 할 행동 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/19%20%ED%9A%8C%EA%B3%A0%2C%20%EB%8B%A4%EC%9D%8C%EC%97%90%20%ED%95%A0%20%ED%96%89%EB%8F%99%20%28107%EC%AA%BD%29.txt) |
-| 108~110 | 회고 + R&R | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/20%20%ED%9A%8C%EA%B3%A0%20%2B%20R%26R%20%28108~110%EC%AA%BD%29.txt) |
+| 104 | 다음 단계 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/17%20%EB%8B%A4%EC%9D%8C%20%EB%8B%A8%EA%B3%84%20%28104%EC%AA%BD%29.txt) |
+| 105~113 | 운영 정의서 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/18%20%EC%9A%B4%EC%98%81%20%EC%A0%95%EC%9D%98%EC%84%9C%20%28105~113%EC%AA%BD%29.txt) |
+| 114 | WBS | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/19%20WBS%20%28114%EC%AA%BD%29.txt) |
+| 115 | 회고, 다음에 할 행동 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/20%20%ED%9A%8C%EA%B3%A0%2C%20%EB%8B%A4%EC%9D%8C%EC%97%90%20%ED%95%A0%20%ED%96%89%EB%8F%99%20%28115%EC%AA%BD%29.txt) |
+| 116~118 | 회고 + R&R | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/21%20%ED%9A%8C%EA%B3%A0%20%2B%20R%26R%20%28116~118%EC%AA%BD%29.txt) |
 <!--표 끝-->
 
 ### 글자 파일 규칙
