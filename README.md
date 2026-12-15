@@ -15,7 +15,7 @@
 <!--표-->
 | 쪽 | 장면 | |
 |---|---|---|
-| 7~8 | 표지 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/02%20%ED%91%9C%EC%A7%80%20%287~8%EC%AA%BD%29.txt) |
+| 1 | 표지 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/01%20%ED%91%9C%EC%A7%80%20%281%EC%AA%BD%29.txt) |
 | 9~14 | 구매자 문제 4개 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/03%20%EA%B5%AC%EB%A7%A4%EC%9E%90%20%EB%AC%B8%EC%A0%9C%204%EA%B0%9C%20%289~14%EC%AA%BD%29.txt) |
 | 15~22 | 판매자 문제 18만 원 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/04%20%ED%8C%90%EB%A7%A4%EC%9E%90%20%EB%AC%B8%EC%A0%9C%2018%EB%A7%8C%20%EC%9B%90%20%2815~22%EC%AA%BD%29.txt) |
 | 23~26 | 핵심 문제 한 문장 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/05%20%ED%95%B5%EC%8B%AC%20%EB%AC%B8%EC%A0%9C%20%ED%95%9C%20%EB%AC%B8%EC%9E%A5%20%2823~26%EC%AA%BD%29.txt) |
