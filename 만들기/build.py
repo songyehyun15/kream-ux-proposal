@@ -338,6 +338,17 @@ pin("flow", "User Flow", f"""
 <div class="xtabs">{tabs}</div></div>
 <div class="xf">{figs}</div><i data-s="1"></i><i data-s="2"></i>""")
 
+# ═════════ 화면설계서 — 11주차 v0.7, PDF 쪽 번호
+spec_pages = [31, 34, 44, 45, 47, 56, 59, 68, 71, 80, 83, 91]
+spec_images = "".join(f'<img src="{webp(f"spec_{n}")}" alt="">' for n in spec_pages)
+pin("spec", "화면설계서", f"""
+<div class="spec-wall" aria-hidden="true">{spec_images}</div>
+<div class="spec-copy">
+  <p class="kicker"><z-l>03 설계</z-l></p>
+  <h2 class="h2">화면설계서</h2>
+  <p>구매와 판매에 필요한 <span class="g">화면 16개</span>에 ID를 붙이고,<br>화면별 진입 경로와 상태에 따른 동작을 정리했습니다.</p>
+</div>""")
+
 # ═════════ 10. 문제별 개선 화면 — 화면설계서 + 프로토타입
 def aha(t): return f'<p class="aha"><b>아, 이래서였습니다.</b> {t}</p>'
 def so(t): return f'<p class="so"><b>그래서 저희 팀은</b> {t}</p>'
@@ -416,7 +427,7 @@ items = [
 GAP = 560
 TABS = list(dict.fromkeys(it["tab"] for it in items))
 cards = [f'''<div class="card L" data-stop data-c="540" data-item="0" data-tab="0" data-stage="0" style="top:540px">
-  <p class="kicker"><z-l>04 문제별 개선 화면</z-l>화면설계서와 프로토타입</p><h2 class="h2">같은 화면,<br>두 버전</h2>
+  <p class="kicker"><z-l>04 문제별 개선 화면</z-l>프로토타입</p><h2 class="h2">같은 화면,<br>두 버전</h2>
   <p class="isub">왼쪽은 지금의 <b class="r">KREAM</b>,<br>오른쪽은 저희 <b class="g">프로토타입</b>입니다.<br>화면마다 <b>화면설계서</b>의 동작과 예외 기준을<br>함께 봅니다.</p></div>''']
 n = 0
 for i, it in enumerate(items):
@@ -476,7 +487,7 @@ tasks = [
     "판매 방식별로 받을 금액 확인하기", "가품 판매 시 페널티 금액 찾기",
 ]
 task_rows = "".join(f'<p style="--d:{i-1}"><z-n>{i:02d}</z-n>{task}</p>' for i, task in enumerate(tasks, 1))
-photos = "".join(f'<figure style="--d:{i-1}"><img src="{webp(f"ut_U{i}")}" alt=""><figcaption>U{i}</figcaption></figure>' for i in range(1, 6))
+photos = "".join(f'<figure style="--d:{i-1}"><img src="{webp(f"ut_P{i:02d}")}" alt=""><figcaption>P{i:02d}</figcaption></figure>' for i in range(1, 6))
 pin("method", "사용성 테스트", f"""
 <div class="hdr"><p class="kicker"><z-l>05 검증</z-l>사용성 테스트</p>
 <h2 class="h2">참가자 <span class="g">5명</span>이 개선 전후에 같은 과업 8개를 수행했습니다</h2>
@@ -784,7 +795,7 @@ tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
 assert tpl.count(PT_LINK) == 1
 tpl = tpl.replace(PT_LINK, ptfont("pretendard_deck"))
 js = open(os.path.join(HERE, "deck.js"), encoding="utf-8").read()
-js = re.sub(r"var CH=\{[^}]*\};", "var CH={journey:1,seller:1,research:1,goal:2,scope:2,req:3,iafn:3,flow:3,split:4,method:5,result:5,tc:5,pf:5,goalres:5,honest:6,next:6,ops:6,wbs:7,retro:7,learn:7};", js)
+js = re.sub(r"var CH=\{[^}]*\};", "var CH={journey:1,seller:1,research:1,goal:2,scope:2,req:3,iafn:3,flow:3,spec:3,split:4,method:5,result:5,tc:5,pf:5,goalres:5,honest:6,next:6,ops:6,wbs:7,retro:7,learn:7};", js)
 assert "journey:1,seller:1" in js
 _sl = js.index('(function(){ var f=document.getElementById("sellerF");'); _sl = js.index("\n", _sl) + 1
 js = js[:_sl] + 'var outK=0,endOn=false;hooks.end=function(k){ outK=k; var f=document.getElementById("outroF"); if(f&&f.contentWindow) f.contentWindow.postMessage({outro:k},"*"); };\n(function(){ var f=document.getElementById("outroF"); if(f) f.addEventListener("load",function(){ f.contentWindow.postMessage({outro:outK},"*"); }); })();\n' + js[_sl:]
@@ -880,7 +891,7 @@ assert tpl.count(_br) == 1
 tpl = tpl.replace(_br, "")
 for _a, _b in [('<div id="num"></div>', '<button id="zup" title="맨 처음으로" aria-label="맨 처음으로">↑</button><div id="num"></div>'),
                ('<div id="hud">', '<div id="zfade"></div>\n<div id="hud">'),
-               ("→ ↓ 다음 · ← ↑ 이전 · F 전체 화면 · G 전체 장면", "방향키로 이동, 숫자 1–7은 메뉴, F 전체 화면, G 전체 장면")]:
+               ('<div id="help">→ ↓ 다음 · ← ↑ 이전 · F 전체 화면 · G 전체 장면</div>', "")]:
     assert tpl.count(_a) == 1, _a
     tpl = tpl.replace(_a, _b)
 # 표지의 팀원 이름 구분을 제외하고 본문에서 가운데 점과 화살표를 검사한다.
