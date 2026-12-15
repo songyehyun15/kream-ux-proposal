@@ -468,30 +468,25 @@ W.append(f'''<section class="sec pin split" id="split" data-title="문제별 개
 <div class="cards">{''.join(cards)}</div>
 </section>''')
 
-# ═════════ 사용자 테스트 과정
+# ═════════ 사용성 테스트
 tasks = [
     "내 사이즈에 맞는 가격 찾기", "최근 거래를 보고 시세 판단하기",
     "구매가가 판매가보다 낮은 이유 설명하기", "95점의 뜻을 설명하고 상품 상태 비교하기",
     "배송 방식별 최종 부담액 비교하기", "받는 곳과 취소 조건 확인하기",
     "판매 방식별로 받을 금액 확인하기", "가품 판매 시 페널티 금액 찾기",
 ]
-task_rows = "".join(f'<p><z-n>{i:02d}</z-n>{task}</p>' for i, task in enumerate(tasks, 1))
-pin("method", "사용자 테스트 과정", f"""
-<div class="hdr"><p class="kicker"><z-l>05 검증</z-l>사용자 테스트 과정</p>
-<h2 class="h2"><span class="g">같은 과업 8개</span>로 개선 전후의 사용자 행동을 비교했습니다</h2></div>
+task_rows = "".join(f'<p style="--d:{i-1}"><z-n>{i:02d}</z-n>{task}</p>' for i, task in enumerate(tasks, 1))
+photos = "".join(f'<figure style="--d:{i-1}"><img src="{webp(f"ut_U{i}")}" alt=""><figcaption>U{i}</figcaption></figure>' for i in range(1, 6))
+pin("method", "사용성 테스트", f"""
+<div class="hdr"><p class="kicker"><z-l>05 검증</z-l>사용성 테스트</p>
+<h2 class="h2">참가자 <span class="g">5명</span>이 개선 전후에 같은 과업 8개를 수행했습니다</h2>
+<p class="lead">개선 전(AS-IS)과 개선 후(TO-BE) 화면에서 참가자가 무엇을 선택했는지, 왜 그렇게 골랐는지 기록했습니다.</p></div>
 <div class="ut-body">
-  <div class="ut-rounds">
-    <div><h3>11/17 본 테스트</h3>
-      <p>상품과 거래 방식이 낯선 구매자와 판매자 <b>5명</b>이<br>AS-IS에서 먼저, TO-BE에서 다시 과업을 수행했습니다.</p>
-      <p>참가자의 선택과 그 이유를 기록했습니다.</p></div>
-    <div><h3>12/1 추가 테스트</h3>
-      <p>처음 참여한 <b>3명</b>은 두 화면에서 과업을 수행했습니다.</p>
-      <p>이전 테스트에서 실패한 <b>1명</b>과 KREAM 이용 경험이 많은 <b>1명</b>은<br>이전 AS-IS 기록과 이번 TO-BE 결과를 비교했습니다.</p></div>
-  </div>
+  <div class="ut-photos">{photos}</div>
   <div class="ut-tasks"><h3>과업 8개</h3>{task_rows}</div>
 </div>
 <div class="ut-rule"><h3>과업별 통과 기준</h3><div><p>도움 없이 끝낸 경우만 <b>○ 성공</b>으로 셌습니다.</p>
-<p>△ 부분 성공과 × 실패는 성공 수에서 제외했습니다.</p></div><strong>5명 중 <span class="g">4명 이상</span> 성공</strong></div>""")
+<p>△ 부분 성공과 × 실패는 성공 수에서 제외했습니다.</p></div><strong>5명 중 <span class="g">4명 이상</span> 성공</strong></div>""", steps=2)
 
 # ═════════ 목표 대비 결과표 — 12/1 추가 테스트
 names = {1:"사이즈",2:"시세와 가격의 뜻",3:"가격 역전 이유",4:"95점",5:"배송별 최종 부담액",6:"받는 곳과 취소 조건",7:"판매 방식별 받을 금액",8:"판매 페널티"}

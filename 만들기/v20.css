@@ -738,17 +738,29 @@ z-k{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:0;color:#8F8C8
 /* ── 화면 맨 아래 쪽번호와 조작 안내는 보이지 않게(쪽은 주소 끝 숫자로 확인) ── */
 #num,#help{display:none!important} #zup{bottom:22px}
 
-/* 05 검증 — 사용자 테스트 과정 */
-#method .ut-body{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:40px 0 24px}
-#method .ut-rounds{display:grid;grid-template-rows:1fr 1fr;gap:24px}
-#method .ut-rounds>div,#method .ut-tasks,#method .ut-rule{background:#181818;border-radius:22px;padding:34px 40px}
+/* 05 검증 — 사용성 테스트 */
+#method .hdr .lead{font-size:24px}
+#method .ut-body{position:relative;margin:32px 0 22px;height:544px}
+#method .ut-photos,#method .ut-tasks,#method .ut-rule{background:#181818;border-radius:22px;transition:opacity .3s,box-shadow .3s,transform .48s cubic-bezier(.2,.7,.2,1)}
+#method .ut-photos{position:absolute;inset:0 0 auto;padding:28px;display:grid;grid-template-columns:repeat(6,1fr);gap:22px;transform-origin:top left;box-shadow:inset 0 0 0 2px var(--mint)}
+#method figure{grid-column:span 2;opacity:0;transform:translateY(15px)}
+#method figure:nth-child(n+4){grid-column:span 3}
+#method figure img{width:100%;height:auto;object-fit:contain;display:block}
+#method figcaption{font-size:24px;font-weight:600;text-align:center;margin-top:9px}
+#method.zon figure{opacity:1;transform:none;transition:opacity .35s,transform .4s;transition-delay:calc(var(--d)*85ms)}
+#method .st1 .ut-photos{transform:translateY(78px) scale(.54);opacity:.74;box-shadow:none}
+#method .st2 .ut-photos{opacity:.54}
 #method h3,#method strong{font-size:34px;font-weight:700;letter-spacing:-.025em}
-#method .ut-body h3{margin-bottom:20px}
-#method .ut-body p,#method .ut-rule p{font-size:24px;line-height:1.52;color:var(--ink2);letter-spacing:-.015em}
-#method .ut-rounds p+p{margin-top:12px}
-#method .ut-body b,#method .ut-rule b,#method .ut-tasks p{color:white}
-#method .ut-tasks p{display:flex;align-items:center;height:55px}
+#method .ut-tasks{position:absolute;right:0;top:0;width:754px;padding:30px 34px;opacity:0;transform:translateX(18px)}
+#method .st1 .ut-tasks{opacity:1;transform:none;box-shadow:inset 0 0 0 2px var(--mint);transition-delay:.18s}
+#method .st2 .ut-tasks{opacity:.65;box-shadow:none;transition-delay:0s}
+#method .ut-tasks h3{margin-bottom:16px}
+#method .ut-tasks p,#method .ut-rule p{font-size:24px;line-height:1.52;color:var(--ink2);letter-spacing:-.015em}
+#method .ut-rule b,#method .ut-tasks p{color:white}
+#method .ut-tasks p{display:flex;align-items:center;height:53px;opacity:0;transform:translateY(9px)}
+#method .st1 .ut-tasks p{opacity:1;transform:none;transition:opacity .28s,transform .32s;transition-delay:calc(.25s + var(--d)*50ms)}
 #method .ut-tasks p+p{border-top:1px solid #303030}
 #method .ut-tasks z-n{font-size:18px;width:46px}
-#method .ut-rule{display:flex;align-items:center;gap:60px}
+#method .ut-rule{display:flex;align-items:center;gap:60px;padding:32px 40px;opacity:0;transform:translateY(18px)}
+#method .st2 .ut-rule{opacity:1;transform:none;box-shadow:inset 0 0 0 2px var(--mint)}
 #method .ut-rule strong{margin-left:auto}
