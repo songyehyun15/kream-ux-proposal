@@ -468,6 +468,51 @@ W.append(f'''<section class="sec pin split" id="split" data-title="문제별 개
 <div class="cards">{''.join(cards)}</div>
 </section>''')
 
+# ═════════ 사용자 테스트 과정
+tasks = [
+    "내 사이즈에 맞는 가격 찾기", "최근 거래를 보고 시세 판단하기",
+    "구매가가 판매가보다 낮은 이유 설명하기", "95점의 뜻을 설명하고 상품 상태 비교하기",
+    "배송 방식별 최종 부담액 비교하기", "받는 곳과 취소 조건 확인하기",
+    "판매 방식별로 받을 금액 확인하기", "가품 판매 시 페널티 금액 찾기",
+]
+task_rows = "".join(f'<p><z-n>{i:02d}</z-n>{task}</p>' for i, task in enumerate(tasks, 1))
+pin("method", "사용자 테스트 과정", f"""
+<div class="hdr"><p class="kicker"><z-l>05 검증</z-l>사용자 테스트 과정</p>
+<h2 class="h2"><span class="g">같은 과업 8개</span>로 개선 전후의 사용자 행동을 비교했습니다</h2></div>
+<div class="ut-body">
+  <div class="ut-rounds">
+    <div><h3>11/17 본 테스트</h3>
+      <p>상품과 거래 방식이 낯선 구매자와 판매자 <b>5명</b>이<br>AS-IS에서 먼저, TO-BE에서 다시 과업을 수행했습니다.</p>
+      <p>참가자의 선택과 그 이유를 기록했습니다.</p></div>
+    <div><h3>12/1 추가 테스트</h3>
+      <p>처음 참여한 <b>3명</b>은 두 화면에서 과업을 수행했습니다.</p>
+      <p>이전 테스트에서 실패한 <b>1명</b>과 KREAM 이용 경험이 많은 <b>1명</b>은<br>이전 AS-IS 기록과 이번 TO-BE 결과를 비교했습니다.</p></div>
+  </div>
+  <div class="ut-tasks"><h3>과업 8개</h3>{task_rows}</div>
+</div>
+<div class="ut-rule"><h3>과업별 통과 기준</h3><div><p>도움 없이 끝낸 경우만 <b>○ 성공</b>으로 셌습니다.</p>
+<p>△ 부분 성공과 × 실패는 성공 수에서 제외했습니다.</p></div><strong>5명 중 <span class="g">4명 이상</span> 성공</strong></div>""")
+
+# ═════════ 목표 대비 결과표 — 12/1 추가 테스트
+names = {1:"사이즈",2:"시세와 가격의 뜻",3:"가격 역전 이유",4:"95점",5:"배송별 최종 부담액",6:"받는 곳과 취소 조건",7:"판매 방식별 받을 금액",8:"판매 페널티"}
+grid = ""
+for t in range(1,9):
+    a,b = ASIS[t],TOBE[t]
+    cells = "".join(f'<i class="cd" style="--d:{(t-1)*5+j}"><span class="ca {CLS[a[j]]}">{a[j]}</span><span class="cb {CLS[b[j]]}">{b[j]}</span></i>' for j in range(5))
+    grid += f'<div class="gr{" f" if sc(b)<4 else ""}"><span class="gn">0{t}</span><span class="gl">{names[t]}</span><div class="gc">{cells}</div><span class="gs"><span class="sa">{sc(a)}</span><span class="sb2">{sc(b)}</span>/5</span><span class="gv">{"제외" if sc(b)<4 else "통과"}</span></div>'
+pin("result", "목표 대비 결과표", f"""
+<div class="rs">
+  <div class="rs-l"><p class="kicker"><z-l>05 검증</z-l>목표 대비 결과, 5명 × 8과업</p>
+    <h2 class="h2">40번의 과업 중<br>도움 없이 성공한 횟수</h2>
+    <p class="goalln"><span>목표</span>핵심 과업 성공률 80%, 과업마다 5명 중 4명</p>
+    <div class="big"><b id="bigN">13</b><span>/ 40</span></div>
+    <p class="mode"><span class="m0">AS-IS 개선 전 32.5%</span><span class="m1">TO-BE 개선 후 92.5%, 목표 80% 달성</span></p>
+    <p class="crit" data-s="2">과업별 4/5 이상인 <b class="g">7개 반영</b>, <b class="r">03번 제외</b><br><small>P03, P04의 AS-IS는 이전 기록이고, 표본이 5명이라 화면 효과로 단정하지 않음</small></p>
+    <p class="tim" data-s="2"><z-l>과업 시간</z-l><b>01번</b> 24초에서 <b>10초</b>, <b>05번</b> 32초에서 <b>20초</b>, <b>07번</b> 34초에서 <b>15초</b><br>두 버전 모두 성공한 1명의 기록뿐이라 보조 지표로만 봅니다</p>
+  </div>
+  <div class="grid"><div class="ghd"><span></span><span>과업</span><span>AS-IS 다음 TO-BE, P01–P05</span><span>성공</span><span>판정</span></div>{grid}<div class="glg"><span><i class="pd ok">○</i>도움 없이 성공</span><span><i class="pd pt">△</i>부분 성공</span><span><i class="pd no">×</i>실패</span></div></div>
+</div>""", steps=2)
+
 # ═════════ 테스트 케이스
 TCG = [("REQ-22","시세",[("01",1),("03",1),("05",1),("18",1),("04",0)]),("REQ-19","사이즈",[("02",1),("19",1)]),
        ("REQ-04","95점",[("06",1),("07",1),("20",1),("08",0)]),("REQ-08","배송 총액",[("09",1),("10",0)]),
@@ -580,26 +625,6 @@ pin("pf", "PF-01 구매 핵심 흐름", f"""
   </div>
 </div>
 <p class="zpno">12/8 최종 배포본 기준. 단계마다 기대 결과가 화면에 그대로 보이면 통과, 회색 총액은 비교만 한 선택</p>""", steps=10, beat=260)
-
-# ═════════ 13. 목표 대비 결과표 — 12/1 추가 테스트
-names = {1:"사이즈",2:"시세와 가격의 뜻",3:"가격 역전 이유",4:"95점",5:"배송별 최종 부담액",6:"받는 곳과 취소 조건",7:"판매 방식별 받을 금액",8:"판매 페널티"}
-grid = ""
-for t in range(1,9):
-    a,b = ASIS[t],TOBE[t]
-    cells = "".join(f'<i class="cd" style="--d:{(t-1)*5+j}"><span class="ca {CLS[a[j]]}">{a[j]}</span><span class="cb {CLS[b[j]]}">{b[j]}</span></i>' for j in range(5))
-    grid += f'<div class="gr{" f" if sc(b)<4 else ""}"><span class="gn">0{t}</span><span class="gl">{names[t]}</span><div class="gc">{cells}</div><span class="gs"><span class="sa">{sc(a)}</span><span class="sb2">{sc(b)}</span>/5</span><span class="gv">{"제외" if sc(b)<4 else "통과"}</span></div>'
-pin("result", "목표 대비 결과표", f"""
-<div class="rs">
-  <div class="rs-l"><p class="kicker"><z-l>05 검증</z-l>목표 대비 결과, 5명 × 8과업</p>
-    <h2 class="h2">40번의 과업 중<br>도움 없이 성공한 횟수</h2>
-    <p class="goalln"><span>목표</span>핵심 과업 성공률 80%, 과업마다 5명 중 4명</p>
-    <div class="big"><b id="bigN">13</b><span>/ 40</span></div>
-    <p class="mode"><span class="m0">AS-IS 개선 전 32.5%</span><span class="m1">TO-BE 개선 후 92.5%, 목표 80% 달성</span></p>
-    <p class="crit" data-s="2">과업별 4/5 이상인 <b class="g">7개 반영</b>, <b class="r">03번 제외</b><br><small>P03, P04의 AS-IS는 이전 기록이고, 표본이 5명이라 화면 효과로 단정하지 않음</small></p>
-    <p class="tim" data-s="2"><z-l>과업 시간</z-l><b>01번</b> 24초에서 <b>10초</b>, <b>05번</b> 32초에서 <b>20초</b>, <b>07번</b> 34초에서 <b>15초</b><br>두 버전 모두 성공한 1명의 기록뿐이라 보조 지표로만 봅니다</p>
-  </div>
-  <div class="grid"><div class="ghd"><span></span><span>과업</span><span>AS-IS 다음 TO-BE, P01–P05</span><span>성공</span><span>판정</span></div>{grid}<div class="glg"><span><i class="pd ok">○</i>도움 없이 성공</span><span><i class="pd pt">△</i>부분 성공</span><span><i class="pd no">×</i>실패</span></div></div>
-</div>""", steps=2)
 
 # ═════════ 13-2. 처음 정한 목표 9개의 결과 (목표 문장은 착수보고서와 요구사항정의서 v4)
 # 목표 번호, 목표 문장, 결과 [(전, 후, 무엇)], 덧붙임, 사용자 검증, 설계서 기준, 판정 (a 달성, b 부분 달성, c 한계로 남김)   "|" 뒤는 작은 글
@@ -764,7 +789,7 @@ tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
 assert tpl.count(PT_LINK) == 1
 tpl = tpl.replace(PT_LINK, ptfont("pretendard_deck"))
 js = open(os.path.join(HERE, "deck.js"), encoding="utf-8").read()
-js = re.sub(r"var CH=\{[^}]*\};", "var CH={journey:1,seller:1,research:1,goal:2,scope:2,req:3,iafn:3,flow:3,split:4,tc:5,pf:5,result:5,goalres:5,honest:6,next:6,ops:6,wbs:7,retro:7,learn:7};", js)
+js = re.sub(r"var CH=\{[^}]*\};", "var CH={journey:1,seller:1,research:1,goal:2,scope:2,req:3,iafn:3,flow:3,split:4,method:5,result:5,tc:5,pf:5,goalres:5,honest:6,next:6,ops:6,wbs:7,retro:7,learn:7};", js)
 assert "journey:1,seller:1" in js
 _sl = js.index('(function(){ var f=document.getElementById("sellerF");'); _sl = js.index("\n", _sl) + 1
 js = js[:_sl] + 'var outK=0,endOn=false;hooks.end=function(k){ outK=k; var f=document.getElementById("outroF"); if(f&&f.contentWindow) f.contentWindow.postMessage({outro:k},"*"); };\n(function(){ var f=document.getElementById("outroF"); if(f) f.addEventListener("load",function(){ f.contentWindow.postMessage({outro:outK},"*"); }); })();\n' + js[_sl:]

@@ -737,3 +737,18 @@ z-k{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:0;color:#8F8C8
 #research .zfr{grid-template-columns:42px 1fr} #research .z178{margin-left:56px}
 /* ── 화면 맨 아래 쪽번호와 조작 안내는 보이지 않게(쪽은 주소 끝 숫자로 확인) ── */
 #num,#help{display:none!important} #zup{bottom:22px}
+
+/* 05 검증 — 사용자 테스트 과정 */
+#method .ut-body{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:40px 0 24px}
+#method .ut-rounds{display:grid;grid-template-rows:1fr 1fr;gap:24px}
+#method .ut-rounds>div,#method .ut-tasks,#method .ut-rule{background:#181818;border-radius:22px;padding:34px 40px}
+#method h3,#method strong{font-size:34px;font-weight:700;letter-spacing:-.025em}
+#method .ut-body h3{margin-bottom:20px}
+#method .ut-body p,#method .ut-rule p{font-size:24px;line-height:1.52;color:var(--ink2);letter-spacing:-.015em}
+#method .ut-rounds p+p{margin-top:12px}
+#method .ut-body b,#method .ut-rule b,#method .ut-tasks p{color:white}
+#method .ut-tasks p{display:flex;align-items:center;height:55px}
+#method .ut-tasks p+p{border-top:1px solid #303030}
+#method .ut-tasks z-n{font-size:18px;width:46px}
+#method .ut-rule{display:flex;align-items:center;gap:60px}
+#method .ut-rule strong{margin-left:auto}
