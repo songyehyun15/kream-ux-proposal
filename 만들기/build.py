@@ -660,27 +660,27 @@ pin("honest", "최종 반영 범위와 한계", f"""
 </div>""")
 
 # ═════════ 15. 다음 단계 + 운영 정의서
-# 1단계: 출시 전 남은 일 3가지 / 2단계: 실제 화면 조각마다 그 값을 지키는 부서
-def _piece(name, x0, x1, y0, ratio):
-    """캡처(662x1400)에서 가로 x0~x1px, 세로 y0px부터 ratio(가로/세로) 모양만큼 잘라 크게"""
-    w = x1 - x0; h = w / ratio
-    return (f'<i class="zopc" style="aspect-ratio:{ratio};background-image:url({img(name)});background-size:{662/w*100:.2f}% {1400/h*100:.2f}%;'
-            f'background-position:{x0/(662-w)*100:.2f}% {y0/(1400-h)*100:.2f}%"></i>')
-OPS = [("Product/UX", "시세 평균 기준을 정합니다", ("p03_market", 17, 645, 318, 3)), ("검수센터", "흠집을 기록하고 사진을 올립니다", ("p05_95sheet", 46, 614, 657, 3)),
-       ("정책 담당", "수수료와 배송비가 바뀌면 알립니다", ("p11_cototal", 46, 614, 555, 3.8)), ("CS", "화면에 뜬 조건 그대로 답합니다", ("p10_cancel", 70, 589, 901, 3.8))]
-_ops = "".join(f'<div class="zow" style="--d:{i}"><p>{n}</p><h3>{t}</h3>{_piece(*c)}</div>' for i, (n, t, c) in enumerate(OPS))
-_c03 = "".join(f'<i class="{CLS[c]}">{c}</i>' for c in TOBE[3])
-pin("next", "다음 단계 + 운영 정의서", f"""
-<div class="znx">
-<div class="zn1"><div class="hdr"><p class="kicker"><z-l>06 다음 단계</z-l>출시 전</p><h2 class="h2">출시 전에, <span class="r">세 가지</span>를 더 확인합니다</h2></div>
-  <div class="znr3"><b>1</b><h3>새 참여자로<br>다시 검증</h3><div><p class="zc5">{_c03}</p><span>03 가격 차이 이유, 도움 없이 설명한 사람 5명 중 3명</span></div></div>
-  <div class="znr3"><b>2</b><h3>실서비스에서<br>실패 상황 확인</h3><div><p class="zct"><u>시세 응답 실패</u><u>사진 없는 95점</u><u>세금 조회 실패</u></p><span>TC-04, 08, 10, 프로토타입에서는 만들 수 없던 상황</span></div></div>
-  <div class="znr3"><b>3</b><h3>운영안과<br>화면 문구 맞추기</h3><div><p class="zoq">‘취소 불가’<em>또는</em>‘고객센터 문의’</p><span>해외 발송 뒤 안내가 두 가지로 섞임, ‘100점’ 용어도 함께 정리</span></div></div>
-</div>
-<div class="zn2" data-s="1"><div class="hdr"><p class="kicker"><z-l>06 다음 단계</z-l>운영 정의서, 출시 후</p><h2 class="h2">화면을 바꾸면, <span class="g">운영이 지킬 기준</span>도 함께 정해야 합니다</h2></div>
-  <div class="zog">{_ops}</div>
-  <p class="zoz">몰라서 생기던 문의는 줄 것으로 기대하고, <b>결제, 통관, 정산 절차는 지금 그대로</b> 둡니다.</p>
-</div></div>""")
+pin("next", "다음 단계 + 운영 정의서", """
+<div class="hdr"><p class="kicker"><z-l>06 다음 단계</z-l>운영 정의서</p>
+<h2 class="h2">화면을 바꾸면, <span class="g">운영이 지킬 기준</span>도 함께 정해야 합니다</h2></div>
+<div class="nx">
+  <div class="nl"><h4>다음 단계</h4><ol>
+    <li><b>01</b><div><p>03 가격 차이 이유, 새 참여자로 다시 검증</p><span>같은 과업을 주고, 사이즈 차이를 도움 없이 설명하는지 확인</span></div></li>
+    <li><b>02</b><div><p>실서비스에서 TC-04, 08, 10 실패 상황 확인</p><span>시세 응답 실패, 사진 없는 95점 매물, 세금 조회 실패를 만들어 표시 확인</span></div></li>
+    <li><b>03</b><div><p>운영안과 화면 문구 맞추기</p><span>‘100점’ 라벨 용어, 해외 발송 후<br>‘취소 불가’와 ‘고객센터 문의’ 혼재 정리</span></div></li>
+  </ol></div>
+  <div class="op zop" data-s="1"><h4><z-l>운영 정의서</z-l>출시되면 네 부서의 일이 이렇게 바뀝니다</h4>
+    <div class="zdp">
+      <div style="--d:0"><b>Product/UX<small>기획, 화면</small></b><p class="p">시세 평균 기준 정하기</p><p class="p">수수료나 배송비가 바뀌면 화면 숫자 고치기</p><p class="p">브랜드별 사이즈표 관리</p><p class="m">정책이 바뀔 때마다 화면을 찾아 고치던 일</p></div>
+      <div style="--d:1"><b>검수센터<small>상품 검수</small></b><p class="p">95점 흠집 기록<br>종류, 위치, 크기</p><p class="p">흠집 사진 올리기</p></div>
+      <div style="--d:2"><b>CS<small>고객 상담</small></b><p class="p">결제 전 화면 문구를 근거로 답하기</p><p class="p">페널티 이의는 검수센터와 물류에 확인 요청</p><p class="m">관부가세와 창고보관 문의</p></div>
+      <div style="--d:3"><b>정책 담당<small>수수료, 배송, 페널티</small></b><p class="p">값이 바뀌면 Product/UX에 알리기</p><p class="k">정책을 정하는 일은 그대로</p></div>
+    </div>
+    <div class="zlg3"><span class="p">새로 하는 일</span><span class="m">줄어드는 일</span><span class="k">그대로</span></div>
+    <p class="zone">줄어드는 일은 <b>몰라서 생기던 문의</b>입니다.</p>
+    <p class="opn"><b>결제, 통관, 정산 절차는 지금 방식 그대로입니다.</b> 새 관리 화면 없이 기존 도구에 흠집 입력 칸과 사이즈표 관리 칸만 더하고, 기준값(수수료, 배송비, 취소, 보관, 세율)이 바뀌면 관련 화면을 함께 고칩니다.</p>
+  </div>
+</div>""")
 
 # ═════════ 16. WBS
 WK = ["9/3","9/10","9/17","9/24","10/1","10/8","10/15","10/22","10/29","11/5","11/12","11/19","11/26","12/3","12/10","12/17"]
