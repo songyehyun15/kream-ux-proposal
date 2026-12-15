@@ -260,20 +260,30 @@ F = [("REQ-22 시세", [("F-01","옵션 기준 시세","Enabling","다른 옵션
      ("REQ-12 배송과 반품", [("F-08","배송 결과 비교","Core","집 배송과 창고 입고를 구분함"),("F-09","취소와 반품 조건 확인","Enabling, Mandated","언제까지 취소되는지 설명함")]),
      ("REQ-16 판매", [("F-10","판매 방식과 받을 금액","Core","받을 금액으로 판매 방식을 고름"),("F-11","페널티 사유와 부담액","Enabling, Mandated","상황별 부담을 알고 판매를 정함")]),
      ("REQ-19 옵션", [("F-12","환산과 실측 연결","Supporting","다른 사이트 없이 옵션 근거를 말함"),("F-13","리뷰 핏 통계 연결","Supporting","리뷰와 실측을 함께 보고 고름")])]
-# IA 위에서 요구사항별로 기능이 사는 곳을 짚는다 (좌표 = x_ia 2576×1117 표시 기준)
-IA_W, IA_BW, IA_BH = 2129, 2576, 1117
-IA_H = IA_W * 1309 / 3018
-BOX = {"opt":(1622,297,1920,333),"ship":(1622,392,1920,428),"mkt":(1622,525,1920,561),"s95":(1622,712,1920,748),"oinf":(1622,782,1920,818),
-       "bopt":(1945,239,2243,275),"b95":(1945,336,2243,372),"bship":(1945,607,2243,643),"bcan":(1945,704,2243,740),"bord":(1945,916,2243,952),
-       "sbid":(2268,239,2566,275),"snow":(2268,336,2566,372),"spen":(2268,741,2566,777),"sord":(2268,838,2566,874)}
+# 정보구조도: 왼쪽은 그대로인 메뉴, 오른쪽은 바꾸는 세 갈래. 그림이 아니라 글자라서 크기와 색을 바꿀 수 있다
+IA_KEEP = [("HOME", "기획 탭, 추천, 랭킹, 신상, 럭셔리, 중고, 이벤트"), ("STYLE", "KICKS, 팔로잉, 발견, 랭킹, 트렌드, 카테고리 피드, 태그와 챌린지"),
+           ("SHOP", "카테고리 탭, 바로가기, 배송 필터, 상품 필터, 정렬, 카테고리와 브랜드 전체, 상품 목록"), ("SAVED", "상품, 스타일, 브랜드, 최근 본 상품"),
+           ("MY", "MY 홈, 구매 내역, 판매 내역, 보관 판매, 리뷰 쓰기, 포인트, 쿠폰, 내 정보, 나의 맞춤 정보, 고객센터")]
+# 줄 하나 = 글자만 있으면 그대로인 곳, "#"으로 시작하면 단계 이름, (키, 이름, 설명, 요구사항 번호[, "추가"])면 바꾸는 곳
+IA_NEW = [("상품 상세", ["상품 정보", ("opt", "옵션 선택", "환산, 실측, 리뷰 핏 연결", "19"), ("ship", "배송 방법", "배송별 비용과 수령 조건", "08, 12"), "혜택",
+                      ("mkt", "시세", "세 가격 관계, 최근 거래와 비교", "22"), "구매와 판매 버튼", ("s95", "95점 동일 상품", "95점 뜻, 상태와 가격 분리", "04"),
+                      ("oinf", "옵션 정보", "JP, KR, US, UK 환산표", "19"), "상세와 추가 정보", "취소 및 반품 안내", "리뷰", "유사 상품, 함께 본 상품"]),
+          ("구매", ["#1단계 구매 옵션과 상품 확인", ("bopt", "구매 옵션", "일반과 95점 구분, 예상 총액", "04, 08, 12, 19"), ("b95", "95점 목록과 상세", "판정 사유, 이미지, 상태, 가격", "04"), "구매 입찰, 즉시 구매",
+                  "#2단계 배송과 결제", "배송 주소", ("bship", "배송 방법", "받는 곳, 비용, 집 배송 여부", "12"), ("bcan", "취소와 반품 조건", "가능 여부, 기한, 비용", "12", "추가"), "할인쿠폰, 포인트", "결제 방법",
+                  ("bord", "최종 주문정보", "총 결제액과 예상 부담액 구분", "08")]),
+          ("판매", ["#1단계 판매 방식", ("sbid", "판매 입찰", "수수료와 받을 금액 분리", "16"), ("snow", "즉시 판매", "수수료와 받을 금액 분리", "16"),
+                  "#2단계 주문과 정산", "발송 방법", "판매 정산 계좌", "반송 주소", "창고보관 전환 신청", "결제 방법", ("spen", "페널티 정책", "사유, 조건, 부담액", "16"),
+                  ("sord", "최종 주문정보", "수수료, 배송비, 정산금액", "16"), "현금 영수증"])]
 IAQ = [("REQ-22", "시세", "상품 상세의 시세", ["mkt"]), ("REQ-04", "95점", "상품 상세와 구매 옵션의 95점", ["s95","bopt","b95"]),
        ("REQ-08", "배송비", "상품 상세, 구매 옵션, 최종 주문정보", ["ship","bopt","bord"]), ("REQ-12", "배송과 반품", "배송 방법, 취소와 반품 조건", ["ship","bopt","bship","bcan"]),
        ("REQ-16", "판매", "판매 입찰, 즉시 판매, 페널티", ["sbid","snow","spen","sord"]), ("REQ-19", "옵션", "옵션 선택과 옵션 정보", ["opt","oinf","bopt"])]
-k = IA_W / IA_BW
-def _bx(key, q):
-    x0,y0,x1,y1 = BOX[key]; px, py = x0*k - 6, y0*k - 5
-    return f'<i class="zbx q{q}" style="left:{px:.1f}px;top:{py:.1f}px;width:{(x1-x0)*k+12:.1f}px;height:{(y1-y0)*k+10:.1f}px;background-position:{-px:.1f}px {-py:.1f}px"></i>'
-boxes = "".join(_bx(key, q+1) for q, (_, _, _, keys) in enumerate(IAQ) for key in keys)
+def _iarow(r):
+    if isinstance(r, str): return f'<p class="zis">{r[1:]}</p>' if r[0] == "#" else f'<p class="zio">{r}</p>'
+    qs = " ".join(f"q{i+1}" for i, x in enumerate(IAQ) if r[0] in x[3])
+    return f'<div class="zin {qs}"><p>{r[1]}{"<u>추가</u>" if len(r) > 4 else ""}<em>{r[3]}</em></p><span>{r[2]}</span></div>'
+assert {k for x in IAQ for k in x[3]} == {r[0] for _, rows in IA_NEW for r in rows if not isinstance(r, str)}
+iakeep = "".join(f"<div><b>{n}</b><span>{t}</span></div>" for n, t in IA_KEEP)
+ianew = "".join(f'<div class="zic"><h3>{n}</h3>{"".join(map(_iarow, rows))}</div>' for n, rows in IA_NEW)
 fpan = ""
 for q, ((rq, fs), (rid, rn, where, _)) in enumerate(zip(F, IAQ)):
     cards = "".join(f'<div class="zfc"><p><b>{fid}</b>{fn}<em>{ty}</em></p><span>{out}</span></div>' for fid, fn, ty, out in fs)
@@ -282,9 +292,11 @@ qtabs = "".join(f'<span class="q{q+1}">{rid[4:]} {rn}</span>' for q, (rid, rn, _
 pin("iafn", "IA + 기능정의서", f"""
 <div class="hdr"><p class="kicker g"><z-l>03 설계</z-l>정보구조도(IA)와 기능 정의서 13개</p>
 <h2 class="h2">바꾸는 곳은 <span class="g">상품 상세, 구매, 판매</span> 안에 모였습니다</h2></div>
-<div class="ziv" style="--iaimg:url({img('x_ia')})">
-  <div class="zim" style="width:{IA_W}px;height:{IA_H:.0f}px">{boxes}</div>
-  <p class="zcap0"><b>초록은 이번에 바뀌는 곳</b>KREAM 전체 메뉴 중, 바뀌는 곳은 오른쪽 거래 흐름 세 갈래에만 있습니다</p>
+<div class="ziv">
+  <div class="zil"><h3>KREAM 메인 메뉴<em>그대로</em></h3>{iakeep}</div>
+  <p class="zit">상품 카드를<br>누르면</p>
+  <div class="zir">{ianew}</div>
+  <p class="zcap0"><b>초록은 이번에 바뀌는 곳</b>KREAM 전체 메뉴 중 거래 흐름 세 갈래에만 있고, 숫자는 요구사항 번호입니다</p>
   <div class="zfps">{fpan}</div>
   <div class="zqt">{qtabs}</div>
 </div>
@@ -802,7 +814,7 @@ css = open(os.path.join(HERE, "v19.css"), encoding="utf-8").read() + "\n" + open
 gen = []
 for q in range(1, 7):
     sel = f".st{q}" + (f":not(.st{q+1})" if q < 6 else "")
-    gen.append(f"#iafn {sel} .zbx.q{q},#iafn {sel} .zfp.q{q}{{opacity:1;transform:none}}#iafn {sel} .zfp.q{q}{{transition-delay:.45s}}#iafn {sel} .zqt .q{q}{{background:var(--mint);color:#0D0D0D}}")
+    gen.append(f"#iafn {sel} .zin.q{q}{{opacity:1;background:var(--fg2);box-shadow:inset 0 0 0 2.5px var(--mint)}}#iafn {sel} .zfp.q{q}{{opacity:1;transform:none}}#iafn {sel} .zfp.q{q}{{transition-delay:.45s}}#iafn {sel} .zqt .q{q}{{background:var(--mint);color:#0D0D0D}}")
 for st in range(1, 5):
     for n in range(1, st + 1):
         col = "#FF8A70" if n <= 2 else "var(--mint)"
