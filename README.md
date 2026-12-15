@@ -17,24 +17,24 @@
 |---|---|---|
 | 1 | 표지 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/01%20%ED%91%9C%EC%A7%80%20%281%EC%AA%BD%29.txt) |
 | 9~14 | 구매자 문제 4개 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/03%20%EA%B5%AC%EB%A7%A4%EC%9E%90%20%EB%AC%B8%EC%A0%9C%204%EA%B0%9C%20%289~14%EC%AA%BD%29.txt) |
-| 15~22 | 판매자 문제 18만 원 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/04%20%ED%8C%90%EB%A7%A4%EC%9E%90%20%EB%AC%B8%EC%A0%9C%2018%EB%A7%8C%20%EC%9B%90%20%2815~22%EC%AA%BD%29.txt) |
-| 23~26 | 핵심 문제 한 문장 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/05%20%ED%95%B5%EC%8B%AC%20%EB%AC%B8%EC%A0%9C%20%ED%95%9C%20%EB%AC%B8%EC%9E%A5%20%2823~26%EC%AA%BD%29.txt) |
-| 27~29 | 목표 + 제약 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/06%20%EB%AA%A9%ED%91%9C%20%2B%20%EC%A0%9C%EC%95%BD%20%2827~29%EC%AA%BD%29.txt) |
-| 30~32 | 스코프 + 결과 한 줄 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/07%20%EC%8A%A4%EC%BD%94%ED%94%84%20%2B%20%EA%B2%B0%EA%B3%BC%20%ED%95%9C%20%EC%A4%84%20%2830~32%EC%AA%BD%29.txt) |
-| 33~35 | 요구사항정의서 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/08%20%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD%EC%A0%95%EC%9D%98%EC%84%9C%20%2833~35%EC%AA%BD%29.txt) |
-| 36~42 | IA + 기능정의서 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/09%20IA%20%2B%20%EA%B8%B0%EB%8A%A5%EC%A0%95%EC%9D%98%EC%84%9C%20%2836~42%EC%AA%BD%29.txt) |
-| 43~45 | User Flow | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/10%20User%20Flow%20%2843~45%EC%AA%BD%29.txt) |
-| 46~70 | 문제별 개선 화면 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/11%20%EB%AC%B8%EC%A0%9C%EB%B3%84%20%EA%B0%9C%EC%84%A0%20%ED%99%94%EB%A9%B4%20%2846~70%EC%AA%BD%29.txt) |
-| 71~72 | 사용자 테스트 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/12%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%2871~72%EC%AA%BD%29.txt) |
-| 73~76 | 테스트에서 바꾼 기준 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/13%20%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EB%B0%94%EA%BE%BC%20%EA%B8%B0%EC%A4%80%20%2873~76%EC%AA%BD%29.txt) |
-| 77~79 | 테스트 뒤 고친 화면 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/14%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EB%92%A4%20%EA%B3%A0%EC%B9%9C%20%ED%99%94%EB%A9%B4%20%2877~79%EC%AA%BD%29.txt) |
-| 80~82 | 테스트 케이스 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/15%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%BC%80%EC%9D%B4%EC%8A%A4%20%2880~82%EC%AA%BD%29.txt) |
-| 83~93 | PF-01 구매 핵심 흐름 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/16%20PF-01%20%EA%B5%AC%EB%A7%A4%20%ED%95%B5%EC%8B%AC%20%ED%9D%90%EB%A6%84%20%2883~93%EC%AA%BD%29.txt) |
-| 94~96 | 목표 대비 결과표 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/17%20%EB%AA%A9%ED%91%9C%20%EB%8C%80%EB%B9%84%20%EA%B2%B0%EA%B3%BC%ED%91%9C%20%2894~96%EC%AA%BD%29.txt) |
-| 97~100 | 최종 반영 범위와 한계 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/18%20%EC%B5%9C%EC%A2%85%20%EB%B0%98%EC%98%81%20%EB%B2%94%EC%9C%84%EC%99%80%20%ED%95%9C%EA%B3%84%20%2897~100%EC%AA%BD%29.txt) |
-| 101~102 | 다음 단계 + 운영 정의서 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/19%20%EB%8B%A4%EC%9D%8C%20%EB%8B%A8%EA%B3%84%20%2B%20%EC%9A%B4%EC%98%81%20%EC%A0%95%EC%9D%98%EC%84%9C%20%28101~102%EC%AA%BD%29.txt) |
-| 103~104 | WBS | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/20%20WBS%20%28103~104%EC%AA%BD%29.txt) |
-| 105~107 | 회고 + R&R | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/21%20%ED%9A%8C%EA%B3%A0%20%2B%20R%26R%20%28105~107%EC%AA%BD%29.txt) |
+| 15~23 | 판매자 문제 18만 원 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/04%20%ED%8C%90%EB%A7%A4%EC%9E%90%20%EB%AC%B8%EC%A0%9C%2018%EB%A7%8C%20%EC%9B%90%20%2815~23%EC%AA%BD%29.txt) |
+| 24~27 | 핵심 문제 한 문장 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/05%20%ED%95%B5%EC%8B%AC%20%EB%AC%B8%EC%A0%9C%20%ED%95%9C%20%EB%AC%B8%EC%9E%A5%20%2824~27%EC%AA%BD%29.txt) |
+| 28~30 | 목표 + 제약 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/06%20%EB%AA%A9%ED%91%9C%20%2B%20%EC%A0%9C%EC%95%BD%20%2828~30%EC%AA%BD%29.txt) |
+| 31~33 | 스코프 + 결과 한 줄 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/07%20%EC%8A%A4%EC%BD%94%ED%94%84%20%2B%20%EA%B2%B0%EA%B3%BC%20%ED%95%9C%20%EC%A4%84%20%2831~33%EC%AA%BD%29.txt) |
+| 34~36 | 요구사항정의서 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/08%20%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD%EC%A0%95%EC%9D%98%EC%84%9C%20%2834~36%EC%AA%BD%29.txt) |
+| 37~43 | IA + 기능정의서 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/09%20IA%20%2B%20%EA%B8%B0%EB%8A%A5%EC%A0%95%EC%9D%98%EC%84%9C%20%2837~43%EC%AA%BD%29.txt) |
+| 44~46 | User Flow | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/10%20User%20Flow%20%2844~46%EC%AA%BD%29.txt) |
+| 47~71 | 문제별 개선 화면 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/11%20%EB%AC%B8%EC%A0%9C%EB%B3%84%20%EA%B0%9C%EC%84%A0%20%ED%99%94%EB%A9%B4%20%2847~71%EC%AA%BD%29.txt) |
+| 72~73 | 사용자 테스트 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/12%20%EC%82%AC%EC%9A%A9%EC%9E%90%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%2872~73%EC%AA%BD%29.txt) |
+| 74~77 | 테스트에서 바꾼 기준 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/13%20%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C%20%EB%B0%94%EA%BE%BC%20%EA%B8%B0%EC%A4%80%20%2874~77%EC%AA%BD%29.txt) |
+| 78~80 | 테스트 뒤 고친 화면 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/14%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EB%92%A4%20%EA%B3%A0%EC%B9%9C%20%ED%99%94%EB%A9%B4%20%2878~80%EC%AA%BD%29.txt) |
+| 81~83 | 테스트 케이스 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/15%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%BC%80%EC%9D%B4%EC%8A%A4%20%2881~83%EC%AA%BD%29.txt) |
+| 84~94 | PF-01 구매 핵심 흐름 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/16%20PF-01%20%EA%B5%AC%EB%A7%A4%20%ED%95%B5%EC%8B%AC%20%ED%9D%90%EB%A6%84%20%2884~94%EC%AA%BD%29.txt) |
+| 95~97 | 목표 대비 결과표 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/17%20%EB%AA%A9%ED%91%9C%20%EB%8C%80%EB%B9%84%20%EA%B2%B0%EA%B3%BC%ED%91%9C%20%2895~97%EC%AA%BD%29.txt) |
+| 98~101 | 최종 반영 범위와 한계 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/18%20%EC%B5%9C%EC%A2%85%20%EB%B0%98%EC%98%81%20%EB%B2%94%EC%9C%84%EC%99%80%20%ED%95%9C%EA%B3%84%20%2898~101%EC%AA%BD%29.txt) |
+| 102~103 | 다음 단계 + 운영 정의서 | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/19%20%EB%8B%A4%EC%9D%8C%20%EB%8B%A8%EA%B3%84%20%2B%20%EC%9A%B4%EC%98%81%20%EC%A0%95%EC%9D%98%EC%84%9C%20%28102~103%EC%AA%BD%29.txt) |
+| 104~105 | WBS | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/20%20WBS%20%28104~105%EC%AA%BD%29.txt) |
+| 106~108 | 회고 + R&R | [고치기](https://github.com/songyehyun15/kream-ux-proposal/edit/main/%EA%B8%80%EC%9E%90/21%20%ED%9A%8C%EA%B3%A0%20%2B%20R%26R%20%28106~108%EC%AA%BD%29.txt) |
 <!--표 끝-->
 
 ### 글자 파일 규칙
