@@ -152,22 +152,28 @@
 
 /* ── IA 투어 ── */
 .ziv{position:relative;margin-top:26px;height:780px}
-.ziv h3{display:flex;align-items:center;height:44px;padding:0 18px;font-size:27px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
-/* 왼쪽: 그대로인 메뉴 */
-.zil{position:absolute;left:0;top:0;width:calc(100% - 1132px);transition:opacity .4s,transform .8s cubic-bezier(.65,0,.25,1)}
-.zil h3{padding:0;color:var(--ink2)} .zil h3 em{margin-left:14px;font-style:normal;font-size:19px;font-weight:500;letter-spacing:0;color:#8C8C8C}
-.zil>div{display:grid;grid-template-columns:104px 1fr;height:108px;padding-top:7px}
-.zil b{font-size:21px;line-height:30px;font-weight:600;color:#A6A6A6} .zil span{font-size:20px;line-height:30px;color:#8A8A8A;word-break:keep-all}
+/* 나무 구조: 뿌리 44 + 이음선 28 + 갈래 이름 44 + 줄(38+8)x12. 모든 갈래가 같은 줄 높이를 쓴다 */
+.ziroot{position:relative;width:260px;height:44px;margin:0 auto 28px;display:grid;place-items:center;border-radius:10px;font-size:23px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.ziroot:after{content:"";position:absolute;left:50%;top:100%;height:14px;border-left:1.5px solid var(--zl)}
+.zig{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--zg)}
+.zic{position:relative} .zic:before{content:"";position:absolute;left:50%;top:-14px;height:14px;border-left:1.5px solid var(--zl)}
+.zic:after{content:"";position:absolute;top:-14px;left:calc(var(--zg)/-2);right:calc(var(--zg)/-2);border-top:1.5px solid var(--zl)} .zic:first-child:after{left:50%} .zic:last-child:after{right:50%}
+.zic h3{height:44px;line-height:44px;margin-bottom:12px;padding:0 14px;border-radius:10px;font-size:22px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+/* 왼쪽: 그대로인 다섯 메뉴 */
+.zil{--zl:#4A4A4A;--zg:10px;position:absolute;left:0;top:0;width:calc(100% - 884px);transition:opacity .4s,transform .8s cubic-bezier(.65,0,.25,1)}
+.zil .ziroot,.zil h3{background:var(--fn2);box-shadow:inset 0 0 0 1.5px var(--ln2);color:var(--ink2)}
+.zit{position:absolute;left:calc(50% - 300px);right:560px;top:-9px;height:32px;border-bottom:2px dashed #5A5A5A;text-align:center;font-size:19px;line-height:24px;color:var(--ink2);white-space:nowrap;transition:opacity .3s}
 /* 오른쪽: 바꾸는 세 갈래 */
-.zir{position:absolute;left:calc(100% - 1022px);top:0;width:1022px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;transition:left 1s cubic-bezier(.65,0,.25,1)}
-.zir h3{color:var(--mint)}
-.zio,.zis{height:44px;margin-bottom:10px;padding-left:18px;font-size:21px;line-height:44px;letter-spacing:-.01em;color:#8A8A8A;transition:opacity .4s;white-space:nowrap} .zis{font-size:20px;font-weight:600;color:var(--ink2)}
-.zin{height:44px;margin-bottom:10px;padding:0 16px 0 18px;border-radius:10px;background:var(--fg);box-shadow:inset 0 0 0 1.5px var(--lg);transition:opacity .4s,background .4s,box-shadow .4s}
-.zin p{display:flex;align-items:center;font-size:23px;line-height:44px;font-weight:600;letter-spacing:-.02em;color:var(--ink);white-space:nowrap} .zin em{margin-left:auto;font-style:normal;font-size:18px;font-weight:500;letter-spacing:0;color:var(--mint)}
-.zin u{text-decoration:none;margin-left:10px;font-size:15px;line-height:22px;font-weight:700;letter-spacing:0;padding:0 8px;border-radius:6px;background:var(--mint);color:#0D0D0D}
+.zir{--zl:var(--lg2);--zg:12px;position:absolute;left:calc(100% - 836px);top:0;width:836px;transition:left 1s cubic-bezier(.65,0,.25,1),width 1s cubic-bezier(.65,0,.25,1)}
+.zir .ziroot,.zir h3{background:var(--fg2);box-shadow:inset 0 0 0 1.5px var(--lg2);color:var(--mint)}
+.zio,.zis,.zin{height:38px;margin-bottom:8px;padding:0 14px;border-radius:8px;font-size:19px;line-height:38px;letter-spacing:-.02em;white-space:nowrap;transition:opacity .4s,background .4s,box-shadow .4s}
+.zio{background:#161616;color:#8E8E8E} .zis{font-size:18px;font-weight:600;color:var(--ink2)}
+.zin{background:var(--fg);box-shadow:inset 0 0 0 1.5px var(--lg)}
+.zin p{display:flex;align-items:center;font-size:20px;line-height:38px;font-weight:600;color:var(--ink)} .zin em{margin-left:auto;font-style:normal;font-size:17px;font-weight:500;letter-spacing:-.01em;color:var(--mint)}
+.zin u{text-decoration:none;margin-left:8px;font-size:14px;line-height:21px;font-weight:700;letter-spacing:0;padding:0 7px;border-radius:6px;background:var(--mint);color:#0D0D0D}
 .zcap0{position:absolute;left:0;bottom:0;font-size:22px;color:var(--ink2);transition:opacity .4s} .zcap0 b{color:var(--mint);margin-right:14px}
 /* 기능을 짚을 때: 세 갈래가 왼쪽으로 옮겨 오고, 해당하는 곳만 밝게 */
-.st1 .zil{opacity:0;transform:translateX(-60px)} .st1 .zcap0{opacity:0} .st1 .zir{left:0} .st1 .zin{opacity:.36} .st1 .zis,.st1 .zio{opacity:.5}
+.st1 .zil{opacity:0;transform:translateX(-60px)} .st1 .zit,.st1 .zcap0{opacity:0} .st1 .zir{left:0;width:1022px} .st1 .zin{opacity:.36} .st1 .zis,.st1 .zio{opacity:.5}
 #iafn .zfc p{font-size:28px} #iafn .zfc p b{font-size:19px} #iafn .zfc p em{font-size:18px} #iafn .zfc span{font-size:22px} #iafn .zfw{font-size:21px} #iafn .zqt span{font-size:17px;padding:8px 13px}
 .zfps{position:absolute;left:1082px;right:0;top:0;bottom:64px}
 .zfp{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;transform:translateX(30px);transition:opacity .45s,transform .55s;pointer-events:none}

@@ -261,10 +261,10 @@ F = [("REQ-22 시세", [("F-01","옵션 기준 시세","Enabling","다른 옵션
      ("REQ-12 배송과 반품", [("F-08","배송 결과 비교","Core","집 배송과 창고 입고를 구분함"),("F-09","취소와 반품 조건 확인","Enabling, Mandated","언제까지 취소되는지 설명함")]),
      ("REQ-16 판매", [("F-10","판매 방식과 받을 금액","Core","받을 금액으로 판매 방식을 고름"),("F-11","페널티 사유와 부담액","Enabling, Mandated","상황별 부담을 알고 판매를 정함")]),
      ("REQ-19 옵션", [("F-12","환산과 실측 연결","Supporting","다른 사이트 없이 옵션 근거를 말함"),("F-13","리뷰 핏 통계 연결","Supporting","리뷰와 실측을 함께 보고 고름")])]
-# 정보구조도: 왼쪽은 그대로인 메뉴, 오른쪽은 바꾸는 세 갈래. 그림이 아니라 글자라서 크기와 색을 바꿀 수 있다
-IA_KEEP = [("HOME", "기획 탭, 추천, 랭킹, 신상, 럭셔리, 중고, 이벤트"), ("STYLE", "KICKS, 팔로잉, 발견, 랭킹, 트렌드, 카테고리 피드, 태그와 챌린지"),
-           ("SHOP", "카테고리 탭, 바로가기, 배송 필터, 상품 필터, 정렬, 카테고리와 브랜드 전체, 상품 목록"), ("SAVED", "상품, 스타일, 브랜드, 최근 본 상품"),
-           ("MY", "MY 홈, 구매 내역, 판매 내역, 보관 판매, 리뷰 쓰기, 포인트, 쿠폰, 내 정보, 나의 맞춤 정보, 고객센터")]
+# 정보구조도: 첫 쪽은 KREAM 전체 메뉴, 다음 쪽부터 바꾸는 세 갈래만 크게. 그림이 아니라 글자라서 크기와 색을 바꿀 수 있다
+IA_KEEP = [("HOME", ["기획 탭", "추천", "랭킹", "신상", "럭셔리", "중고", "이벤트"]), ("STYLE", ["KICKS", "팔로잉", "발견", "랭킹", "트렌드", "카테고리 피드", "태그, 챌린지"]),
+           ("SHOP", ["카테고리 탭", "바로가기", "배송 필터", "상품 필터", "정렬", "카테고리 전체", "브랜드 전체", "상품 목록"]), ("SAVED", ["상품", "스타일", "브랜드", "최근 본 상품"]),
+           ("MY", ["MY 홈", "구매 내역", "판매 내역", "보관 판매", "리뷰 쓰기", "포인트", "쿠폰", "내 정보", "나의 맞춤 정보", "고객센터"])]
 # 줄 하나 = 글자만 있으면 그대로인 곳, "#"으로 시작하면 단계 이름, (키, 이름, 요구사항 번호[, "추가"])면 바꾸는 곳. 모든 줄은 높이가 같아서 세 갈래가 나란히 맞는다
 IA_NEW = [("상품 상세", ["상품 정보", ("opt", "옵션 선택", "19"), ("ship", "배송 방법", "08, 12"), "혜택",
                       ("mkt", "시세", "22"), "구매와 판매 버튼", ("s95", "95점 동일 상품", "04"),
@@ -283,8 +283,7 @@ def _iarow(r):
     qs = " ".join(f"q{i+1}" for i, x in enumerate(IAQ) if r[0] in x[3])
     return f'<div class="zin {qs}"><p>{r[1]}{"<u>추가</u>" if len(r) > 3 else ""}<em>{r[2]}</em></p></div>'
 assert {k for x in IAQ for k in x[3]} == {r[0] for _, rows in IA_NEW for r in rows if not isinstance(r, str)}
-iakeep = "".join(f"<div><b>{n}</b><span>{t}</span></div>" for n, t in IA_KEEP)
-ianew = "".join(f'<div class="zic"><h3>{n}</h3>{"".join(map(_iarow, rows))}</div>' for n, rows in IA_NEW)
+def _iacols(cols): return "".join(f'<div class="zic"><h3>{n}</h3>{"".join(map(_iarow, rows))}</div>' for n, rows in cols)
 fpan = ""
 for q, ((rq, fs), (rid, rn, where, _)) in enumerate(zip(F, IAQ)):
     cards = "".join(f'<div class="zfc"><p><b>{fid}</b>{fn}<em>{ty}</em></p><span>{out}</span></div>' for fid, fn, ty, out in fs)
@@ -294,9 +293,10 @@ pin("iafn", "IA + 기능정의서", f"""
 <div class="hdr"><p class="kicker g"><z-l>03 설계</z-l>정보구조도(IA)와 기능 정의서 13개</p>
 <h2 class="h2">바꾸는 곳은 <span class="g">상품 상세, 구매, 판매</span> 안에 모였습니다</h2></div>
 <div class="ziv">
-  <div class="zil"><h3>KREAM 메인 메뉴<em>그대로</em></h3>{iakeep}</div>
-  <div class="zir">{ianew}</div>
-  <p class="zcap0"><b>초록은 이번에 바뀌는 곳</b>상품 카드를 누르면 시작되는 세 갈래 안에만 있습니다. 숫자는 요구사항 번호입니다</p>
+  <div class="zil"><p class="ziroot">KREAM</p><div class="zig">{_iacols(IA_KEEP)}</div></div>
+  <p class="zit">상품 카드를 누르면</p>
+  <div class="zir"><p class="ziroot">상품 상세와 거래 흐름</p><div class="zig">{_iacols(IA_NEW)}</div></div>
+  <p class="zcap0"><b>초록은 이번에 바뀌는 곳</b>KREAM 전체 메뉴 중 상품 상세, 구매, 판매 세 갈래에만 있습니다. 숫자는 요구사항 번호입니다</p>
   <div class="zfps">{fpan}</div>
   <div class="zqt">{qtabs}</div>
 </div>
